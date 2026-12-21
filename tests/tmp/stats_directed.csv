@@ -1,0 +1,2 @@
+name,n,m,avg_in,max_in,p50,p95,p99,dskew,zero_in_frac,dangling_frac,max_out,u_thread,u_thread_sorted,u_warp,T8_high_vertex_frac,T8_high_edge_frac,T16_high_vertex_frac,T16_high_edge_frac,T32_high_vertex_frac,T32_high_edge_frac,T64_high_vertex_frac,T64_high_edge_frac,T128_high_vertex_frac,T128_high_edge_frac
+t,2999,13558,4.520840,464,3,6,8,2.666667,0.059687,0.008003,14,0.072836084,0.586824792,0.142272498,0.013337779,0.405443281,0.004001334,0.388331612,0.004001334,0.388331612,0.004001334,0.388331612,0.004001334,0.388331612

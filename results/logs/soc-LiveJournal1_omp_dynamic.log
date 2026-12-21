@@ -1,0 +1,9 @@
+graph soc-LiveJournal1 | fp32 | n=4847571 m=68475391 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=8
+serial baseline : 157.540 ms/iter whole, 150.078 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       159.755      151.932      0.99      0.99      0.99      1.000     428.6     
+2       97.577       92.331       1.61      1.63      0.81      1.000     701.8     
+4       66.927       63.291       2.35      2.37      0.59      1.000     1023.1    
+8       55.801       50.862       2.82      2.95      0.35      1.026     1227.1    
+final L1 diff between last two iterates: 2.375e-04
+sum of ranks    : 1.000000133 (should be ~1)

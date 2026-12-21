@@ -1,0 +1,7 @@
+device 0: NVIDIA GeForce RTX 3060 Laptop GPU (sm_86, 30 SMs, 6.0 GB) | graph tests/tmp/r_indeg.bin n=2999 m=13558 | version=hybrid block=256
+hybrid T=8: low list 2959 vertices, high list 40 vertices (40.5% of edges), grouping 21.796 ms
+kernel (all iterations) : 2.019 ms  = 0.101 ms/iter  (pull only 0.030 ms/iter)
+TEPS                    : 134.3 MTEPS (kernel)
+prep 21.796 | h2d 0.415 | d2h 0.064 ms | end-to-end: 24.294 ms with prep, 2.498 ms without
+final L1 diff between last two iterates: 6.605e-07
+ranks written to tests/tmp/gpu.f64 (raw float64)

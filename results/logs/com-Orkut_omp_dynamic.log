@@ -1,0 +1,9 @@
+graph com-Orkut | fp32 | n=3072441 m=234370166 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=8
+serial baseline : 446.540 ms/iter whole, 443.498 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       431.648      428.964      1.03      1.03      1.03      1.000     543.0     
+2       256.532      254.743      1.74      1.74      0.87      1.000     913.6     
+4       170.931      169.533      2.61      2.62      0.65      1.000     1371.1    
+8       155.849      153.420      2.87      2.89      0.36      1.007     1503.8    
+final L1 diff between last two iterates: 1.061e-04
+sum of ranks    : 1.000000116 (should be ~1)

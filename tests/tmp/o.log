@@ -1,0 +1,7 @@
+graph tests/tmp/g_undirected.bin | fp32 | n=2999 m=27098 | schedule=guided chunk=1 | OMP_PROC_BIND=(unset) | logical cpus=8
+serial baseline : 0.028 ms/iter whole, 0.025 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+8       1.132        0.435        0.02      0.06      0.00      1.088     23.9      
+final L1 diff between last two iterates: 4.887e-07
+sum of ranks    : 1.000000140 (should be ~1)
+ranks of the last thread count written to tests/tmp/o.f64 (raw float64)

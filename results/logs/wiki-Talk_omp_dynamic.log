@@ -1,0 +1,9 @@
+graph wiki-Talk | fp32 | n=2394385 m=5021410 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=8
+serial baseline : 15.446 ms/iter whole, 12.666 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       17.472       14.437       0.88      0.88      0.88      1.000     287.4     
+2       9.821        8.179        1.57      1.55      0.79      1.000     511.3     
+4       6.001        4.763        2.57      2.66      0.64      1.000     836.7     
+8       4.013        2.965        3.85      4.27      0.48      1.022     1251.2    
+final L1 diff between last two iterates: 2.496e-05
+sum of ranks    : 0.999999933 (should be ~1)

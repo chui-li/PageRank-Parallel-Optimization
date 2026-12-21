@@ -1,0 +1,9 @@
+graph roadNet-CA | fp32 | n=1965206 m=5533214 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=8
+serial baseline : 16.623 ms/iter whole, 14.414 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       18.279       15.841       0.91      0.91      0.91      1.000     302.7     
+2       9.955        8.536        1.67      1.69      0.83      1.000     555.8     
+4       5.457        4.459        3.05      3.23      0.76      1.000     1014.0    
+8       6.612        4.260        2.51      3.38      0.31      1.161     836.8     
+final L1 diff between last two iterates: 1.514e-03
+sum of ranks    : 1.000000120 (should be ~1)

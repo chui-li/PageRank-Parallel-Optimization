@@ -1,0 +1,9 @@
+graph cit-Patents | fp32 | n=3774768 m=16518947 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=8
+serial baseline : 52.903 ms/iter whole, 48.693 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       51.865       47.999       1.02      1.01      1.02      1.000     318.5     
+2       34.116       31.525       1.55      1.54      0.78      1.047     484.2     
+4       35.185       32.930       1.50      1.48      0.38      1.351     469.5     
+8       33.599       27.694       1.57      1.76      0.20      1.502     491.7     
+final L1 diff between last two iterates: 4.282e-09
+sum of ranks    : 1.000000063 (should be ~1)

@@ -1,0 +1,265 @@
+sentinel roadNet-CA thread: = 0.864 ms/iter
+== roadNet-CA:orig ==
+U_thread         : 0.6744   (warp size 32, original numbering)
+U_thread (sorted): 1.0000   (if vertices were renumbered by in-degree)
+U_warp           : 0.0880
+  static: 8       3.437        2.516        3.26      3.89      0.41      1.234     1610.0    
+  dynamic: 8       5.127        3.464        2.20      2.83      0.27      1.257     1079.3    
+kernel (all iterations) : 17.414 ms  = 0.871 ms/iter  (pull only 0.723 ms/iter)
+kernel (all iterations) : 458.359 ms  = 22.918 ms/iter  (pull only 22.773 ms/iter)
+kernel (all iterations) : 17.499 ms  = 0.875 ms/iter  (pull only 0.729 ms/iter)
+kernel (all iterations) : 17.521 ms  = 0.876 ms/iter  (pull only 0.729 ms/iter)
+kernel (all iterations) : 17.551 ms  = 0.878 ms/iter  (pull only 0.731 ms/iter)
+kernel (all iterations) : 17.613 ms  = 0.881 ms/iter  (pull only 0.735 ms/iter)
+  thread: l1=1.922594802295e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+  hybrid: l1=1.922594802295e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+reordered 1965206 vertices, 5533214 edges by indeg -> data/reordered/roadNet-CA.indeg.bin, perm data/reordered/roadNet-CA.indeg.u32
+== roadNet-CA:indeg ==
+U_thread         : 1.0000   (warp size 32, original numbering)
+U_thread (sorted): 1.0000   (if vertices were renumbered by in-degree)
+U_warp           : 0.0880
+  static: 8       2.684        2.044        2.38      2.42      0.30      1.318     2061.9    
+  dynamic: 8       3.004        2.319        2.04      2.01      0.25      1.040     1842.1    
+kernel (all iterations) : 17.511 ms  = 0.876 ms/iter  (pull only 0.731 ms/iter)
+kernel (all iterations) : 458.158 ms  = 22.908 ms/iter  (pull only 22.766 ms/iter)
+kernel (all iterations) : 17.747 ms  = 0.887 ms/iter  (pull only 0.742 ms/iter)
+kernel (all iterations) : 17.852 ms  = 0.893 ms/iter  (pull only 0.744 ms/iter)
+kernel (all iterations) : 17.865 ms  = 0.893 ms/iter  (pull only 0.747 ms/iter)
+kernel (all iterations) : 17.881 ms  = 0.894 ms/iter  (pull only 0.747 ms/iter)
+  thread: l1=1.924485555706e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+  hybrid: l1=1.924485555706e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+reordered 1965206 vertices, 5533214 edges by random -> data/reordered/roadNet-CA.random.bin, perm data/reordered/roadNet-CA.random.u32
+== roadNet-CA:random ==
+U_thread         : 0.6639   (warp size 32, original numbering)
+U_thread (sorted): 1.0000   (if vertices were renumbered by in-degree)
+U_warp           : 0.0880
+  static: 8       12.013       9.168        1.37      1.63      0.17      1.434     460.6     
+  dynamic: 8       6.597        5.968        2.91      2.94      0.36      1.043     838.7     
+kernel (all iterations) : 26.369 ms  = 1.318 ms/iter  (pull only 1.145 ms/iter)
+kernel (all iterations) : 458.146 ms  = 22.907 ms/iter  (pull only 22.763 ms/iter)
+kernel (all iterations) : 26.660 ms  = 1.333 ms/iter  (pull only 1.160 ms/iter)
+kernel (all iterations) : 27.051 ms  = 1.353 ms/iter  (pull only 1.167 ms/iter)
+kernel (all iterations) : 26.720 ms  = 1.336 ms/iter  (pull only 1.162 ms/iter)
+kernel (all iterations) : 26.966 ms  = 1.348 ms/iter  (pull only 1.165 ms/iter)
+  thread: l1=1.921574609599e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+  hybrid: l1=1.921574609599e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+== web-Google:orig ==
+U_thread         : 0.0849   (warp size 32, original numbering)
+U_thread (sorted): 0.9762   (if vertices were renumbered by in-degree)
+U_warp           : 0.2072
+  static: 8       3.125        2.588        3.68      3.92      0.46      1.153     1633.4    
+  dynamic: 8       3.658        2.806        3.37      3.87      0.42      1.101     1395.7    
+kernel (all iterations) : 17.287 ms  = 0.864 ms/iter  (pull only 0.749 ms/iter)
+kernel (all iterations) : 134.244 ms  = 6.712 ms/iter  (pull only 6.624 ms/iter)
+kernel (all iterations) : 19.552 ms  = 0.978 ms/iter  (pull only 0.871 ms/iter)
+kernel (all iterations) : 14.054 ms  = 0.703 ms/iter  (pull only 0.590 ms/iter)
+kernel (all iterations) : 14.493 ms  = 0.725 ms/iter  (pull only 0.583 ms/iter)
+kernel (all iterations) : 12.685 ms  = 0.634 ms/iter  (pull only 0.514 ms/iter)
+  thread: l1=3.511093003242e-07 max_abs=6.198308081639e-09 top100_overlap=1.0000
+  hybrid: l1=1.356998686017e-07 max_abs=3.434904303264e-10 top100_overlap=1.0000
+== web-Google:indeg ==
+U_thread         : 0.9762   (warp size 32, original numbering)
+U_thread (sorted): 0.9762   (if vertices were renumbered by in-degree)
+U_warp           : 0.2072
+  static: 8       7.182        6.181        1.02      0.96      0.13      4.083     710.9     
+  dynamic: 8       2.065        1.664        3.61      3.61      0.45      1.010     2472.1    
+kernel (all iterations) : 19.773 ms  = 0.989 ms/iter  (pull only 0.902 ms/iter)
+kernel (all iterations) : 134.675 ms  = 6.734 ms/iter  (pull only 6.649 ms/iter)
+kernel (all iterations) : 18.563 ms  = 0.928 ms/iter  (pull only 0.836 ms/iter)
+kernel (all iterations) : 13.645 ms  = 0.682 ms/iter  (pull only 0.586 ms/iter)
+kernel (all iterations) : 13.592 ms  = 0.680 ms/iter  (pull only 0.562 ms/iter)
+kernel (all iterations) : 13.060 ms  = 0.653 ms/iter  (pull only 0.552 ms/iter)
+  thread: l1=8.362601839659e-07 max_abs=1.293562102692e-08 top100_overlap=1.0000
+  hybrid: l1=1.581336443126e-07 max_abs=4.955729234098e-10 top100_overlap=1.0000
+== web-Google:random ==
+U_thread         : 0.0814   (warp size 32, original numbering)
+U_thread (sorted): 0.9762   (if vertices were renumbered by in-degree)
+U_warp           : 0.2072
+  static: 8       5.145        3.993        2.30      2.61      0.29      1.377     992.2     
+  dynamic: 8       4.575        3.314        2.64      3.20      0.33      1.108     1115.8    
+kernel (all iterations) : 16.376 ms  = 0.819 ms/iter  (pull only 0.711 ms/iter)
+kernel (all iterations) : 134.255 ms  = 6.713 ms/iter  (pull only 6.624 ms/iter)
+kernel (all iterations) : 19.591 ms  = 0.980 ms/iter  (pull only 0.875 ms/iter)
+kernel (all iterations) : 14.057 ms  = 0.703 ms/iter  (pull only 0.589 ms/iter)
+kernel (all iterations) : 14.225 ms  = 0.711 ms/iter  (pull only 0.573 ms/iter)
+kernel (all iterations) : 12.786 ms  = 0.639 ms/iter  (pull only 0.520 ms/iter)
+  thread: l1=4.110953604917e-07 max_abs=6.543242570272e-09 top100_overlap=1.0000
+  hybrid: l1=1.400503938177e-07 max_abs=3.566474752244e-10 top100_overlap=1.0000
+== soc-LiveJournal1:orig ==
+U_thread         : 0.2159   (warp size 32, original numbering)
+U_thread (sorted): 0.9957   (if vertices were renumbered by in-degree)
+U_warp           : 0.3864
+  static: 8       71.864       69.287       1.97      1.95      0.25      2.152     952.8     
+  dynamic: 8       44.192       41.201       3.20      3.27      0.40      1.009     1549.5    
+kernel (all iterations) : 189.907 ms  = 9.495 ms/iter  (pull only 8.936 ms/iter)
+kernel (all iterations) : 741.545 ms  = 37.077 ms/iter  (pull only 36.651 ms/iter)
+kernel (all iterations) : 249.393 ms  = 12.470 ms/iter  (pull only 11.974 ms/iter)
+kernel (all iterations) : 198.427 ms  = 9.921 ms/iter  (pull only 9.376 ms/iter)
+kernel (all iterations) : 178.370 ms  = 8.918 ms/iter  (pull only 8.346 ms/iter)
+kernel (all iterations) : 183.874 ms  = 9.194 ms/iter  (pull only 8.614 ms/iter)
+  thread: l1=1.588359520342e-07 max_abs=7.048326314144e-10 top100_overlap=1.0000
+  hybrid: l1=1.367817544509e-07 max_abs=3.272191054899e-11 top100_overlap=1.0000
+reordered 4847571 vertices, 68475391 edges by indeg -> data/reordered/soc-LiveJournal1.indeg.bin, perm data/reordered/soc-LiveJournal1.indeg.u32
+== soc-LiveJournal1:indeg ==
+U_thread         : 0.9957   (warp size 32, original numbering)
+U_thread (sorted): 0.9957   (if vertices were renumbered by in-degree)
+U_warp           : 0.3864
+  static: 8       106.400      102.630      1.49      1.48      0.19      3.463     643.6     
+  dynamic: 8       58.846       53.879       2.67      2.79      0.33      1.018     1163.6    
+kernel (all iterations) : 282.682 ms  = 14.134 ms/iter  (pull only 13.611 ms/iter)
+kernel (all iterations) : 765.469 ms  = 38.273 ms/iter  (pull only 37.849 ms/iter)
+kernel (all iterations) : 280.448 ms  = 14.022 ms/iter  (pull only 13.518 ms/iter)
+kernel (all iterations) : 235.268 ms  = 11.763 ms/iter  (pull only 11.221 ms/iter)
+kernel (all iterations) : 232.172 ms  = 11.609 ms/iter  (pull only 11.050 ms/iter)
+kernel (all iterations) : 251.883 ms  = 12.594 ms/iter  (pull only 12.037 ms/iter)
+  thread: l1=1.625330719806e-07 max_abs=1.081035019002e-09 top100_overlap=1.0000
+  hybrid: l1=1.368412096535e-07 max_abs=3.544453090949e-11 top100_overlap=1.0000
+reordered 4847571 vertices, 68475391 edges by random -> data/reordered/soc-LiveJournal1.random.bin, perm data/reordered/soc-LiveJournal1.random.u32
+== soc-LiveJournal1:random ==
+U_thread         : 0.1035   (warp size 32, original numbering)
+U_thread (sorted): 0.9957   (if vertices were renumbered by in-degree)
+U_warp           : 0.3864
+  static: 8       139.452      135.401      2.81      2.84      0.35      1.046     491.0     
+  dynamic: 8       139.637      135.231      2.80      2.84      0.35      1.009     490.4     
+kernel (all iterations) : 406.786 ms  = 20.339 ms/iter  (pull only 19.802 ms/iter)
+kernel (all iterations) : 794.858 ms  = 39.743 ms/iter  (pull only 39.268 ms/iter)
+kernel (all iterations) : 389.080 ms  = 19.454 ms/iter  (pull only 18.891 ms/iter)
+kernel (all iterations) : 395.826 ms  = 19.791 ms/iter  (pull only 19.226 ms/iter)
+kernel (all iterations) : 400.530 ms  = 20.027 ms/iter  (pull only 19.465 ms/iter)
+kernel (all iterations) : 402.840 ms  = 20.142 ms/iter  (pull only 19.575 ms/iter)
+  thread: l1=1.530434091028e-07 max_abs=2.730916794785e-10 top100_overlap=1.0000
+  hybrid: l1=1.378695812463e-07 max_abs=3.544453090949e-11 top100_overlap=1.0000
+== com-Orkut:orig ==
+U_thread         : 0.2358   (warp size 32, original numbering)
+U_thread (sorted): 0.9974   (if vertices were renumbered by in-degree)
+U_warp           : 0.8203
+  static: 8       162.660      159.175      2.40      2.44      0.30      1.310     1440.9    
+  dynamic: 8       130.510      127.549      2.88      2.93      0.36      1.007     1795.8    
+kernel (all iterations) : 825.460 ms  = 41.273 ms/iter  (pull only 40.990 ms/iter)
+kernel (all iterations) : 856.955 ms  = 42.848 ms/iter  (pull only 42.588 ms/iter)
+kernel (all iterations) : 755.157 ms  = 37.758 ms/iter  (pull only 37.484 ms/iter)
+kernel (all iterations) : 681.383 ms  = 34.069 ms/iter  (pull only 33.781 ms/iter)
+kernel (all iterations) : 612.916 ms  = 30.646 ms/iter  (pull only 30.342 ms/iter)
+kernel (all iterations) : 668.048 ms  = 33.402 ms/iter  (pull only 33.095 ms/iter)
+  thread: l1=2.095895603206e-07 max_abs=2.842568722587e-10 top100_overlap=1.0000
+  hybrid: l1=1.793234618682e-07 max_abs=2.513246781641e-11 top100_overlap=1.0000
+reordered 3072441 vertices, 234370166 edges by indeg -> data/reordered/com-Orkut.indeg.bin, perm data/reordered/com-Orkut.indeg.u32
+== com-Orkut:indeg ==
+U_thread         : 0.9974   (warp size 32, original numbering)
+U_thread (sorted): 0.9974   (if vertices were renumbered by in-degree)
+U_warp           : 0.8203
+  static: 8       247.561      245.002      1.77      1.78      0.22      2.396     946.7     
+  dynamic: 8       213.551      208.066      2.69      2.74      0.34      1.010     1097.5    
+kernel (all iterations) : 1161.546 ms  = 58.077 ms/iter  (pull only 57.802 ms/iter)
+kernel (all iterations) : 979.163 ms  = 48.958 ms/iter  (pull only 48.694 ms/iter)
+kernel (all iterations) : 866.387 ms  = 43.319 ms/iter  (pull only 43.038 ms/iter)
+kernel (all iterations) : 786.897 ms  = 39.345 ms/iter  (pull only 39.047 ms/iter)
+kernel (all iterations) : 740.576 ms  = 37.029 ms/iter  (pull only 36.721 ms/iter)
+kernel (all iterations) : 843.209 ms  = 42.160 ms/iter  (pull only 41.857 ms/iter)
+  thread: l1=2.093042749585e-07 max_abs=4.107582213681e-10 top100_overlap=1.0000
+  hybrid: l1=1.793545496885e-07 max_abs=2.722673419998e-11 top100_overlap=1.0000
+reordered 3072441 vertices, 234370166 edges by random -> data/reordered/com-Orkut.random.bin, perm data/reordered/com-Orkut.random.u32
+== com-Orkut:random ==
+U_thread         : 0.1566   (warp size 32, original numbering)
+U_thread (sorted): 0.9974   (if vertices were renumbered by in-degree)
+U_warp           : 0.8203
+  static: 8       321.037      318.064      2.37      2.38      0.30      1.035     730.0     
+  dynamic: 8       304.945      303.284      2.45      2.45      0.31      1.002     768.6     
+kernel (all iterations) : 1309.708 ms  = 65.485 ms/iter  (pull only 65.215 ms/iter)
+kernel (all iterations) : 1076.500 ms  = 53.825 ms/iter  (pull only 53.534 ms/iter)
+kernel (all iterations) : 1096.099 ms  = 54.805 ms/iter  (pull only 54.507 ms/iter)
+kernel (all iterations) : 1120.952 ms  = 56.048 ms/iter  (pull only 55.747 ms/iter)
+kernel (all iterations) : 1167.718 ms  = 58.386 ms/iter  (pull only 58.088 ms/iter)
+kernel (all iterations) : 1234.965 ms  = 61.748 ms/iter  (pull only 61.453 ms/iter)
+  thread: l1=2.117475901242e-07 max_abs=3.424645331722e-10 top100_overlap=1.0000
+  hybrid: l1=1.793862285571e-07 max_abs=3.395338898276e-11 top100_overlap=1.0000
+== cit-Patents:orig ==
+U_thread         : 0.2074   (warp size 32, original numbering)
+U_thread (sorted): 0.9990   (if vertices were renumbered by in-degree)
+U_warp           : 0.1566
+  static: 8       21.678       19.000       2.03      2.13      0.25      1.571     762.0     
+  dynamic: 8       15.853       13.795       2.74      2.90      0.34      1.022     1042.0    
+kernel (all iterations) : 64.365 ms  = 3.218 ms/iter  (pull only 2.791 ms/iter)
+kernel (all iterations) : 580.830 ms  = 29.042 ms/iter  (pull only 28.722 ms/iter)
+kernel (all iterations) : 83.375 ms  = 4.169 ms/iter  (pull only 3.779 ms/iter)
+kernel (all iterations) : 67.542 ms  = 3.377 ms/iter  (pull only 2.955 ms/iter)
+kernel (all iterations) : 65.414 ms  = 3.271 ms/iter  (pull only 2.843 ms/iter)
+kernel (all iterations) : 66.041 ms  = 3.302 ms/iter  (pull only 2.868 ms/iter)
+  thread: l1=7.110171096933e-08 max_abs=1.125163347367e-10 top100_overlap=1.0000
+  hybrid: l1=6.906296985544e-08 max_abs=1.129556838960e-11 top100_overlap=1.0000
+reordered 3774768 vertices, 16518947 edges by indeg -> data/reordered/cit-Patents.indeg.bin, perm data/reordered/cit-Patents.indeg.u32
+== cit-Patents:indeg ==
+U_thread         : 0.9990   (warp size 32, original numbering)
+U_thread (sorted): 0.9990   (if vertices were renumbered by in-degree)
+U_warp           : 0.1566
+  static: 8       26.312       24.350       1.49      1.47      0.19      2.699     627.8     
+  dynamic: 8       15.455       13.534       2.56      2.66      0.32      1.016     1068.8    
+kernel (all iterations) : 71.952 ms  = 3.598 ms/iter  (pull only 3.193 ms/iter)
+kernel (all iterations) : 580.983 ms  = 29.049 ms/iter  (pull only 28.730 ms/iter)
+kernel (all iterations) : 86.323 ms  = 4.316 ms/iter  (pull only 3.932 ms/iter)
+kernel (all iterations) : 73.990 ms  = 3.699 ms/iter  (pull only 3.290 ms/iter)
+kernel (all iterations) : 72.837 ms  = 3.642 ms/iter  (pull only 3.232 ms/iter)
+kernel (all iterations) : 73.077 ms  = 3.654 ms/iter  (pull only 3.239 ms/iter)
+  thread: l1=7.100077414819e-08 max_abs=1.281143648200e-10 top100_overlap=1.0000
+  hybrid: l1=6.885024722660e-08 max_abs=1.118879047775e-11 top100_overlap=1.0000
+reordered 3774768 vertices, 16518947 edges by random -> data/reordered/cit-Patents.random.bin, perm data/reordered/cit-Patents.random.u32
+== cit-Patents:random ==
+U_thread         : 0.1634   (warp size 32, original numbering)
+U_thread (sorted): 0.9990   (if vertices were renumbered by in-degree)
+U_warp           : 0.1566
+  static: 8       35.693       31.506       2.42      2.32      0.30      1.118     462.8     
+  dynamic: 8       32.269       28.599       2.66      2.51      0.33      1.017     511.9     
+kernel (all iterations) : 98.701 ms  = 4.935 ms/iter  (pull only 4.516 ms/iter)
+kernel (all iterations) : 579.233 ms  = 28.962 ms/iter  (pull only 28.607 ms/iter)
+kernel (all iterations) : 107.397 ms  = 5.370 ms/iter  (pull only 4.953 ms/iter)
+kernel (all iterations) : 98.965 ms  = 4.948 ms/iter  (pull only 4.520 ms/iter)
+kernel (all iterations) : 99.445 ms  = 4.972 ms/iter  (pull only 4.537 ms/iter)
+kernel (all iterations) : 99.475 ms  = 4.974 ms/iter  (pull only 4.544 ms/iter)
+  thread: l1=6.885209544633e-08 max_abs=4.767535646052e-11 top100_overlap=1.0000
+  hybrid: l1=6.798539956202e-08 max_abs=1.129556838960e-11 top100_overlap=1.0000
+== wiki-Talk:orig ==
+U_thread         : 0.1780   (warp size 32, original numbering)
+U_thread (sorted): 0.9848   (if vertices were renumbered by in-degree)
+U_warp           : 0.0654
+  static: 8       5.000        4.071        2.77      2.78      0.35      1.927     1004.3    
+  dynamic: 8       3.863        2.807        3.61      4.05      0.45      1.027     1299.9    
+kernel (all iterations) : 17.292 ms  = 0.865 ms/iter  (pull only 0.628 ms/iter)
+kernel (all iterations) : 367.458 ms  = 18.373 ms/iter  (pull only 18.147 ms/iter)
+kernel (all iterations) : 20.894 ms  = 1.045 ms/iter  (pull only 0.808 ms/iter)
+kernel (all iterations) : 18.885 ms  = 0.944 ms/iter  (pull only 0.707 ms/iter)
+kernel (all iterations) : 18.140 ms  = 0.907 ms/iter  (pull only 0.669 ms/iter)
+kernel (all iterations) : 18.031 ms  = 0.902 ms/iter  (pull only 0.660 ms/iter)
+  thread: l1=7.575699642407e-08 max_abs=5.184662862879e-10 top100_overlap=1.0000
+  hybrid: l1=6.359476711175e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+reordered 2394385 vertices, 5021410 edges by indeg -> data/reordered/wiki-Talk.indeg.bin, perm data/reordered/wiki-Talk.indeg.u32
+== wiki-Talk:indeg ==
+U_thread         : 0.9848   (warp size 32, original numbering)
+U_thread (sorted): 0.9848   (if vertices were renumbered by in-degree)
+U_warp           : 0.0654
+  static: 8       7.454        4.661        1.03      1.07      0.13      2.548     673.7     
+  dynamic: 8       5.090        2.913        1.54      1.70      0.19      1.166     986.6     
+kernel (all iterations) : 16.851 ms  = 0.843 ms/iter  (pull only 0.614 ms/iter)
+kernel (all iterations) : 367.600 ms  = 18.380 ms/iter  (pull only 18.155 ms/iter)
+kernel (all iterations) : 20.444 ms  = 1.022 ms/iter  (pull only 0.796 ms/iter)
+kernel (all iterations) : 18.503 ms  = 0.925 ms/iter  (pull only 0.695 ms/iter)
+kernel (all iterations) : 17.824 ms  = 0.891 ms/iter  (pull only 0.660 ms/iter)
+kernel (all iterations) : 17.563 ms  = 0.878 ms/iter  (pull only 0.647 ms/iter)
+  thread: l1=7.958157296884e-08 max_abs=7.881008702896e-10 top100_overlap=1.0000
+  hybrid: l1=6.353023280110e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+reordered 2394385 vertices, 5021410 edges by random -> data/reordered/wiki-Talk.random.bin, perm data/reordered/wiki-Talk.random.u32
+== wiki-Talk:random ==
+U_thread         : 0.0918   (warp size 32, original numbering)
+U_thread (sorted): 0.9848   (if vertices were renumbered by in-degree)
+U_warp           : 0.0654
+  static: 8       5.855        4.627        2.77      2.95      0.35      1.175     857.6     
+  dynamic: 8       7.650        5.815        2.33      2.58      0.29      1.107     656.4     
+kernel (all iterations) : 19.268 ms  = 0.963 ms/iter  (pull only 0.710 ms/iter)
+kernel (all iterations) : 367.502 ms  = 18.375 ms/iter  (pull only 18.150 ms/iter)
+kernel (all iterations) : 22.026 ms  = 1.101 ms/iter  (pull only 0.851 ms/iter)
+kernel (all iterations) : 20.084 ms  = 1.004 ms/iter  (pull only 0.750 ms/iter)
+kernel (all iterations) : 19.593 ms  = 0.980 ms/iter  (pull only 0.724 ms/iter)
+kernel (all iterations) : 19.425 ms  = 0.971 ms/iter  (pull only 0.715 ms/iter)
+  thread: l1=7.577877293958e-08 max_abs=3.951991591237e-10 top100_overlap=1.0000
+  hybrid: l1=6.342389701262e-08 max_abs=1.609233495699e-11 top100_overlap=1.0000
+sentinel roadNet-CA thread: = 0.889 ms/iter
+written: results/graph_stats_reorder.csv omp_reorder.csv gpu_reorder.csv results/correctness_reorder.csv

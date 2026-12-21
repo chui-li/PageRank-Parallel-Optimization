@@ -1,0 +1,3 @@
+graph,version,schedule,chunk,threads,precision,n,m,iters,repeats,total_ms,iter_ms,pull_iter_ms,teps,serial_iter_ms,speedup,pull_speedup,efficiency,imbalance
+t,serial,-,0,1,fp32,2999,13558,20,2,0.308962,0.015448,0.012721,877648386.632940,0.015448,1,1,1,1
+t,omp,static,0,2,fp32,2999,13558,20,2,0.212295,0.010615,0.008095,1277279249.531135,0.015448,1.4553,1.5716,0.7277,1.0080
