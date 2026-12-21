@@ -127,7 +127,7 @@ python3 bench/collect.py && python3 bench/plot.py    # 彙整與繪圖
 
 ---
 
-## 這個壓縮檔裡的實驗數據
+## 實驗數據
 
 `results/` 內的 CSV 是在 **RTX 3060 Laptop（i7-11375H，4 核 8 緒，WSL2）**上跑的，四張圖：roadNet-CA、web-Google、soc-LiveJournal1、com-Orkut。報告中的 RTX 4090 與 RTX 2080 Ti 數據是各自在實驗室共用伺服器上用同一份原始碼跑的，不在這個壓縮檔裡。
 
