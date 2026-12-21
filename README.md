@@ -145,10 +145,6 @@ python3 bench/collect.py && python3 bench/plot.py    # 彙整與繪圖
 - 沒有做 edge-balanced 的 CPU 靜態分割，也沒有重排頂點編號，這些列在報告的 Future work。
 - 沒有在 macOS 上編譯測試。
 
-## 與作業三的關係
-
-CPU 的 OpenMP pull 式 PageRank 與作業三的做法同源。本專題新增的部分是：排程與負載不均的量測、三種 GPU 映射與 hybrid、跨三張 GPU 的比較、總成本分析與收斂對照。
-
 ## 分工
 
 - **李宜蓁 (314581005)**：共用的 PageRank 程式（CPU 與 GPU 版本）、hybrid 實驗、benchmark 框架與 Nsight 分析（RTX 3060 Laptop）。
