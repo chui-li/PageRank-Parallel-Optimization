@@ -16,7 +16,7 @@
 | **CPU 擴展性** | 8 核心加速比 3.0–7.0×（Wiki-Talk 3.0×，Orkut 7.0×），沒有任何一張圖達到 8×。 |
 | **GPU：thread / warp / hybrid** | RTX 4090 上，warp 版在 RoadNet 比 thread 版慢 24.8×，因為入度太小，32 條 lane 大多閒置。hybrid（T=64）在有 hub 的圖上比 thread 版快：Google 1.64×、LiveJournal 1.19×、Orkut 1.21×；在平坦圖上持平或略慢（RoadNet 1.01×、Patents 0.97×、Wiki-Talk 0.93×）。 |
 | **跨三代 GPU** | RTX 4090、RTX 2080 Ti、RTX 3060 Laptop 上 hybrid 的優劣方向一致（Google、LiveJournal、Orkut 受益）。大小因機器而異；Orkut 上 Warp 對 Thread 的比值在三張卡之間差很多（約 0.72 到 1.51），原因未量測。 |
-| **總成本** | GPU 每輪計算比 8 核心 CPU 快 24–38×。hybrid 的分組加傳輸成本在 Orkut 約 10 輪、Google 約 25 輪、LiveJournal 約 60 輪回本，收斂所需輪數為 21、35、24，所以端到端只有 Orkut 與 Google 划算。 |
+| **總成本** | RTX 4090 每輪計算相較於 8 核心 CPU 約快 24–38×（分批量測，不含載入）。以 web-Google 為例，同一張 GPU 上跑 20 輪，加計分組與雙向傳輸後，thread 約 7.16 ms，hybrid（T=64）約 7.56 ms。兩者均未計入讀檔與 CUDA 初始化。 |
 | **正確性** | CPU 與三種 GPU 版本對同輪數 FP64 參考的 L1 誤差在 1e-7 量級，前 100 名重疊為 1.0，與 GAP 在收斂時的排名一致。dangling 加總若用 FP32，L1 誤差 0.069；改用 FP64 累加後降到 1e-7 量級。 |
 
 ---
@@ -118,23 +118,19 @@ python3 bench/collect.py && python3 bench/plot.py    # 彙整與繪圖
 - **頂點編號保持原始順序。** 載入器只壓縮不存在的 id，不重排；U_thread 以連續 32 個編號為一個 warp，編號順序本身就是實驗條件。
 - **資料清理。** 移除自迴圈與重複邊，清理數量會印出。
 - **Threshold 語意。** 入度 `d_v >= T` 交給 warp kernel，其餘交給 thread kernel。報告掃描 T ∈ {8, 16, 32, 64, 128}，T=64 在所有圖上與最佳值相差不超過 6.68%，所以當作預設值。
-- **計時。** 固定 20 輪、先暖機再重複取中位數。GPU 用 CUDA events，效能實驗至少暖機 10 輪（筆電 GPU 冷啟動會降頻，暖機 10 輪 vs 100 輪的變異從 8.76% 降到 0.30%）。CPU 與 GPU 都量「整輪時間」與「只有 pull 迴圈」兩種。
+- **計時。** 固定 20 輪、先暖機再重複取中位數。GPU 用 CUDA events 計時。RTX 4090 正式實驗使用 `--warmup 100 --repeat 10`。在 roadNet-CA 的 thread 預試中，暖機從 10 次增加到 100 次後，三次量測的極差除以中位數從 8.76% 降至 0.30%。
 - **與 GAP 比對。** GAP 用原地更新（Gauss-Seidel）且捨棄 dangling 質量，與我們的 Jacobi 版本不同，所以只在收斂時以 `--dangling ignore` 比較排名，不比較固定輪數的分數。細節見 `docs/GAP.md`。
 
 ## 驗證
 
-`make test` 涵蓋：稀疏 id、重複邊、自迴圈、有向與無向、`.gz` 與純文字輸入；各種排程與 thread 數的 OpenMP 輸出對獨立的 Python 參考實作；GPU 索引運算在 CPU 上的模擬；有 GPU 時另跑 GPU 測試。真實圖上的正確性由 `scripts/verify_all.sh` 產生，結果在 `results/correctness.csv`。
+`make test` 涵蓋：稀疏 id、重複邊、自迴圈、有向與無向、`.gz` 與純文字輸入；各種排程與 thread 數的 OpenMP 輸出對獨立的 Python 參考實作；GPU 索引運算在 CPU 上的模擬；有 GPU 時另跑 GPU 測試。各平台的驗證結果請見下方「實驗數據」。
 
 ---
 
 ## 實驗數據
 
-`results/` 內的 CSV 是在 **RTX 3060 Laptop（i7-11375H，4 核 8 緒，WSL2）**上跑的，四張圖：roadNet-CA、web-Google、soc-LiveJournal1、com-Orkut。報告中的 RTX 4090 與 RTX 2080 Ti 數據是各自在實驗室共用伺服器上用同一份原始碼跑的，不在這個壓縮檔裡。
-
-- `omp_scalability.csv`：CPU 掃描；`omp_scalability_old.csv`、`omp_rerun.csv` 是較早的與重跑的紀錄，保留作為變異的證據。
-- `gpu.csv`、`gpu_cold.csv`：暖機後與冷啟動的 GPU 時間。
-- `ncu/`、`ncu_summary.csv`：Nsight Compute 原始輸出與摘要。
-- `correctness.csv`：每個版本對同輪數 FP64 的誤差。
+- [RTX 4090](results/rtx4090/README.md) 收錄六張圖的計時比較表、完整門檻掃描、正確性驗證、入度統計與暖機預試。想核對上方的加速比，可以從這份表開始。
+- [RTX 3060 Laptop](results/rtx3060_laptop/) 收錄筆電平台的 OpenMP 排程、GPU 計時、正確性驗證、頂點重排實驗與 Nsight Compute 資料。
 
 ## 已知限制
 
@@ -142,7 +138,7 @@ python3 bench/collect.py && python3 bench/plot.py    # 彙整與繪圖
 - 兩台實驗室伺服器是共用的，計時會受其他使用者影響。報告中記錄了 CV、load average 與 sentinel 重跑；跨機器請比較比例，不要比較絕對時間。
 - 2080 Ti 沒有 Nsight Compute 權限，所以 lane 活躍度只在 RTX 3060 Laptop（Orkut）上量過；4090 上沒有量記憶體頻寬，報告中把相關解釋標為推測。
 - Orkut 上 Warp 與 Thread 的相對快慢在三張卡之間不一致，原因沒有查明。
-- 沒有做 edge-balanced 的 CPU 靜態分割，也沒有重排頂點編號，這些列在報告的 Future work。
+- CPU 尚未測試依邊數平均切分的靜態排程。主實驗保留頂點原始順序，筆電平台另外做了重排對照。
 - 沒有在 macOS 上編譯測試。
 
 ## 分工
