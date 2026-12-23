@@ -1,0 +1,7 @@
+graph,threads,gap_iter_ms,ours_static_iter_ms,ours_dynamic_iter_ms
+roadNet-CA,8,2.758,2.491,2.88
+web-Google,8,2.909,3.348,2.99
+soc-LiveJournal1,8,32.08,82.995,32.214
+com-Orkut,8,89.994,140.678,90.627
+cit-Patents,8,10.558,14.808,10.995
+wiki-Talk,8,3.044,5.445,3.553

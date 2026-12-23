@@ -1,0 +1,1125 @@
+################ run_server.sh started 2026-11-26T21:25:59+08:00 ################
+STEPS=build data  GRAPHS=roadNet-CA web-Google soc-LiveJournal1 com-Orkut cit-Patents wiki-Talk  ARCH=sm_75  NUMA_NODE=0
+WARNING: numactl not installed: pinning CPUs with taskset only (memory placement by first touch)
+CPU pin: taskset -c 0-9,20-29  (cpus 0-9,20-29, 10 physical cores)  THREADS=1,2,4,8,10
+
+======== [build] 2026-11-26 21:26:00 ========
+rm -rf build tests/tmp
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graphconv.cpp -o build/graphconv.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graph.cpp -o build/graph.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/graphconv.o build/graph.o -o build/graphconv
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graphexport.cpp -o build/graphexport.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/graphexport.o build/graph.o -o build/graphexport
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graphstat.cpp -o build/graphstat.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/stats.cpp -o build/stats.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/graphstat.o build/graph.o build/stats.o -o build/graphstat
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/pr_serial.cpp -o build/pr_serial.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/pr_serial.o build/graph.o -o build/pr_serial
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/pr_omp.cpp -o build/pr_omp.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/pr_omp.o build/graph.o -o build/pr_omp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/rankcmp.cpp -o build/rankcmp.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/rankcmp.o -o build/rankcmp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp tests/kernel_emul.cpp src/hybrid.cpp src/graph.cpp -o build/kernel_emul
+note: nvcc not found, skipped build/pr_gpu (CPU tools built)
+ERROR: nvcc did not build build/pr_gpu (is CUDA on PATH? nvcc --version)
+################ run_server.sh started 2026-11-26T21:28:58+08:00 ################
+STEPS=build data  GRAPHS=roadNet-CA web-Google soc-LiveJournal1 com-Orkut cit-Patents wiki-Talk  ARCH=sm_75  NUMA_NODE=0
+WARNING: numactl not installed: pinning CPUs with taskset only (memory placement by first touch)
+CPU pin: taskset -c 0-9,20-29  (cpus 0-9,20-29, 10 physical cores)  THREADS=1,2,4,8,10
+
+======== [build] 2026-11-26 21:28:58 ========
+rm -rf build tests/tmp
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graphconv.cpp -o build/graphconv.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graph.cpp -o build/graph.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/graphconv.o build/graph.o -o build/graphconv
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graphexport.cpp -o build/graphexport.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/graphexport.o build/graph.o -o build/graphexport
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/graphstat.cpp -o build/graphstat.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/stats.cpp -o build/stats.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/graphstat.o build/graph.o build/stats.o -o build/graphstat
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/pr_serial.cpp -o build/pr_serial.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/pr_serial.o build/graph.o -o build/pr_serial
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/pr_omp.cpp -o build/pr_omp.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/pr_omp.o build/graph.o -o build/pr_omp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp -c src/rankcmp.cpp -o build/rankcmp.o
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp build/rankcmp.o -o build/rankcmp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp tests/kernel_emul.cpp src/hybrid.cpp src/graph.cpp -o build/kernel_emul
+nvcc -O3 -std=c++17 -arch=sm_75 -Xcompiler -fopenmp src/gpu/pr_gpu.cu src/hybrid.cpp src/graph.cpp -o build/pr_gpu
+bash tests/run_tests.sh
+== directed ==
+  input            : tests/tmp/g.txt
+  raw edges        : 14402 (unparsable lines: 0)
+  self loops       : 104 removed
+  duplicate edges  : 740 removed
+  original max id  : 99999
+  vertices (n)     : 2999
+  edges (m)        : 13558
+  time             : read 0.00s, build 0.01s
+  wrote            : tests/tmp/g_directed.bin
+  PASS .gz input identical
+stats: 24 fields compared, 0 mismatches
+  PASS stats
+  PASS fp64 vs reference (l1=2.999309784910e-16 < 1e-12)
+  PASS fp32 vs reference (l1=3.452994755205e-07 < 1e-5)
+== undirected ==
+  input            : tests/tmp/g.txt (undirected -> 2 directed edges each)
+  raw edges        : 14402 (unparsable lines: 0)
+  self loops       : 104 removed
+  duplicate edges  : 1498 removed
+  original max id  : 99999
+  vertices (n)     : 2999
+  edges (m)        : 27098
+  time             : read 0.00s, build 0.01s
+  wrote            : tests/tmp/g_undirected.bin
+  PASS .gz input identical
+stats: 24 fields compared, 0 mismatches
+  PASS stats
+  PASS fp64 vs reference (l1=1.279087512990e-16 < 1e-12)
+  PASS fp32 vs reference (l1=1.566099972689e-07 < 1e-5)
+== convergence mode ==
+converged mode: 31 iterations, final L1 diff 9.538e-11 (tol 1.0e-10)
+== OpenMP vs reference (all thread counts and schedules, oversubscribed if needed) ==
+  checked directed fp64: 5 schedules x 4 thread counts
+  checked directed fp32: 5 schedules x 4 thread counts
+  checked undirected fp64: 5 schedules x 4 thread counts
+  checked undirected fp32: 5 schedules x 4 thread counts
+== OpenMP: thread-count invariance and convergence mode ==
+  PASS fp64 1 thread vs 8 threads (l1=0.000000000000e+00 < 1e-14)
+threads=4 converged mode: 31 iterations, final L1 diff 9.538e-11 (tol 1.0e-10)
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+2       0.071        0.061        1.44      1.52      0.72      1.017     190.8     
+final L1 diff between last two iterates: 7.522e-07
+sum of ranks    : 1.000000334 (should be ~1)
+  PASS csv rows (header + serial + 1 omp)
+== GPU work mappings: host emulation (same index arithmetic as the CUDA kernels) ==
+  thread   T=0    L1 vs serial = 0.000e+00  ok
+  warp     T=0    L1 vs serial = 2.529e-07  ok
+  hybrid   T=1    L1 vs serial = 2.529e-07  ok
+  hybrid   T=8    L1 vs serial = 2.474e-07  ok
+  hybrid   T=16   L1 vs serial = 2.480e-07  ok
+  hybrid   T=32   L1 vs serial = 2.480e-07  ok
+  hybrid   T=64   L1 vs serial = 2.480e-07  ok
+  hybrid   T=1000000 L1 vs serial = 0.000e+00  ok
+kernel_emul: all checks passed
+kernel_emul: all checks passed
+== GPU source: syntax/type check ==
+nvcc found: compiling for real
+== GPU (real device) vs reference ==
+  PASS gpu thread vs reference (l1=3.561151819160e-07 < 1e-5)
+  PASS gpu warp vs reference (l1=1.290207385313e-07 < 1e-5)
+  PASS gpu hybrid vs reference (l1=1.296294171582e-07 < 1e-5)
+ALL TESTS PASSED
+[build] finished in 24 s
+
+======== [data] 2026-11-26 21:29:22 ========
+downloading roadNet-CA
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  1 17.0M    1  192k    0     0   125k      0  0:02:19  0:00:01  0:02:18  125k  5 17.0M    5  944k    0     0   376k      0  0:00:46  0:00:02  0:00:44  376k 17 17.0M   17 3024k    0     0   859k      0  0:00:20  0:00:03  0:00:17  859k 41 17.0M   41 7312k    0     0  1593k      0  0:00:10  0:00:04  0:00:06 1593k 87 17.0M   87 14.8M    0     0  2739k      0  0:00:06  0:00:05  0:00:01 3047k100 17.0M  100 17.0M    0     0  3060k      0  0:00:05  0:00:05 --:--:-- 4140k
+converting roadNet-CA
+input            : data/roadNet-CA.txt.gz (undirected -> 2 directed edges each)
+raw edges        : 5533214 (unparsable lines: 0)
+self loops       : 0 removed
+duplicate edges  : 5533214 removed
+original max id  : 1971280
+vertices (n)     : 1965206
+edges (m)        : 5533214
+time             : read 0.71s, build 0.26s
+wrote            : data/roadNet-CA.bin
+graph            : roadNet-CA
+n, m             : 1965206, 5533214
+in-degree        : avg 2.82  max 12  P50 3  P95 4  P99 4
+D_skew           : 1.33   (P99 / max(P50,1))
+zero in-degree   : 0.00%   dangling (out=0): 0.00%   max out-degree: 12
+U_thread         : 0.6744   (warp size 32, original numbering)
+U_thread (sorted): 1.0000   (if vertices were renumbered by in-degree)
+U_warp           : 0.0880
+T=8    high(d>=T) : 0.00% of vertices, 0.01% of edges
+T=16   high(d>=T) : 0.00% of vertices, 0.00% of edges
+T=32   high(d>=T) : 0.00% of vertices, 0.00% of edges
+T=64   high(d>=T) : 0.00% of vertices, 0.00% of edges
+T=128  high(d>=T) : 0.00% of vertices, 0.00% of edges
+
+downloading cit-Patents
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 81.1M    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 81.1M    0  176k    0     0   108k      0  0:12:45  0:00:01  0:12:44  108k  0 81.1M    0  672k    0     0   259k      0  0:05:20  0:00:02  0:05:18  259k  2 81.1M    2 1840k    0     0   516k      0  0:02:41  0:00:03  0:02:38  516k  5 81.1M    5 4416k    0     0   965k      0  0:01:26  0:00:04  0:01:22  965k 11 81.1M   11 9280k    0     0  1660k      0  0:00:50  0:00:05  0:00:45 1878k 22 81.1M   22 18.0M    0     0  2824k      0  0:00:29  0:00:06  0:00:23 3714k 34 81.1M   34 27.8M    0     0  3766k      0  0:00:22  0:00:07  0:00:15 5591k 46 81.1M   46 38.0M    0     0  4556k      0  0:00:18  0:00:08  0:00:10 7439k 60 81.1M   60 48.8M    0     0  5227k      0  0:00:15  0:00:09  0:00:06 9129k 68 81.1M   68 55.8M    0     0  5400k      0  0:00:15  0:00:10  0:00:05 9580k 76 81.1M   76 61.9M    0     0  5488k      0  0:00:15  0:00:11  0:00:04 8982k 84 81.1M   84 68.4M    0     0  5575k      0  0:00:14  0:00:12  0:00:02 8315k 91 81.1M   91 74.4M    0     0  5622k      0  0:00:14  0:00:13  0:00:01 7446k 98 81.1M   98 79.7M    0     0  5604k      0  0:00:14  0:00:14 --:--:-- 6326k100 81.1M  100 81.1M    0     0  5556k      0  0:00:14  0:00:14 --:--:-- 5935k
+converting cit-Patents
+input            : data/cit-Patents.txt.gz
+raw edges        : 16518948 (unparsable lines: 0)
+self loops       : 1 removed
+duplicate edges  : 0 removed
+original max id  : 6009554
+vertices (n)     : 3774768
+edges (m)        : 16518947
+time             : read 2.41s, build 1.95s
+wrote            : data/cit-Patents.bin
+graph            : cit-Patents
+n, m             : 3774768, 16518947
+in-degree        : avg 4.38  max 779  P50 2  P95 15  P99 30
+D_skew           : 15.00   (P99 / max(P50,1))
+zero in-degree   : 13.66%   dangling (out=0): 44.65%   max out-degree: 770
+U_thread         : 0.2074   (warp size 32, original numbering)
+U_thread (sorted): 0.9990   (if vertices were renumbered by in-degree)
+U_warp           : 0.1566
+T=8    high(d>=T) : 16.55% of vertices, 56.36% of edges
+T=16   high(d>=T) : 4.78% of vertices, 28.10% of edges
+T=32   high(d>=T) : 0.89% of vertices, 9.59% of edges
+T=64   high(d>=T) : 0.11% of vertices, 2.31% of edges
+T=128  high(d>=T) : 0.01% of vertices, 0.46% of edges
+
+downloading wiki-Talk
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 16.1M    0 16384    0     0  20871      0  0:13:32 --:--:--  0:13:32 20871  1 16.1M    1  256k    0     0   146k      0  0:01:53  0:00:01  0:01:52  146k  6 16.1M    6 1040k    0     0   383k      0  0:00:43  0:00:02  0:00:41  383k 17 16.1M   17 2864k    0     0   779k      0  0:00:21  0:00:03  0:00:18  779k 41 16.1M   41 6880k    0     0  1470k      0  0:00:11  0:00:04  0:00:07 1470k 67 16.1M   67 10.9M    0     0  1950k      0  0:00:08  0:00:05  0:00:03 2255k 83 16.1M   83 13.5M    0     0  2074k      0  0:00:07  0:00:06  0:00:01 2755k 94 16.1M   94 15.2M    0     0  2029k      0  0:00:08  0:00:07  0:00:01 2929k100 16.1M  100 16.1M    0     0  1952k      0  0:00:08  0:00:08 --:--:-- 2849k
+converting wiki-Talk
+input            : data/wiki-Talk.txt.gz
+raw edges        : 5021410 (unparsable lines: 0)
+self loops       : 0 removed
+duplicate edges  : 0 removed
+original max id  : 2394384
+vertices (n)     : 2394385
+edges (m)        : 5021410
+time             : read 0.59s, build 0.46s
+wrote            : data/wiki-Talk.bin
+graph            : wiki-Talk
+n, m             : 2394385, 5021410
+in-degree        : avg 2.10  max 3311  P50 1  P95 4  P99 17
+D_skew           : 17.00   (P99 / max(P50,1))
+zero in-degree   : 1.05%   dangling (out=0): 93.84%   max out-degree: 100022
+U_thread         : 0.1780   (warp size 32, original numbering)
+U_thread (sorted): 0.9848   (if vertices were renumbered by in-degree)
+U_warp           : 0.0654
+T=8    high(d>=T) : 2.33% of vertices, 35.41% of edges
+T=16   high(d>=T) : 1.09% of vertices, 29.22% of edges
+T=32   high(d>=T) : 0.45% of vertices, 22.51% of edges
+T=64   high(d>=T) : 0.19% of vertices, 17.18% of edges
+T=128  high(d>=T) : 0.09% of vertices, 13.01% of edges
+
+downloading soc-LiveJournal1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  247M    0 32768    0     0  35593      0  2:01:34 --:--:--  2:01:34 35578  0  247M    0  272k    0     0   143k      0  0:29:23  0:00:01  0:29:22  143k  0  247M    0  864k    0     0   301k      0  0:14:00  0:00:02  0:13:58  301k  0  247M    0 1984k    0     0   517k      0  0:08:10  0:00:03  0:08:07  517k  1  247M    1 3760k    0     0   775k      0  0:05:27  0:00:04  0:05:23  775k  2  247M    2 5856k    0     0   998k      0  0:04:13  0:00:05  0:04:08 1178k  3  247M    3 8656k    0     0  1266k      0  0:03:20  0:00:06  0:03:14 1696k  4  247M    4 12.1M    0     0  1579k      0  0:02:40  0:00:07  0:02:33 2311k  6  247M    6 17.1M    0     0  1987k      0  0:02:07  0:00:08  0:01:59 3114k  9  247M    9 24.7M    0     0  2561k      0  0:01:38  0:00:09  0:01:29 4282k 13  247M   13 33.7M    0     0  3185k      0  0:01:19  0:00:10  0:01:09 5750k 18  247M   18 45.6M    0     0  3934k      0  0:01:04  0:00:11  0:00:53 7545k 24  247M   24 61.0M    0     0  4861k      0  0:00:52  0:00:12  0:00:40  9.7M 32  247M   32 80.9M    0     0  5990k      0  0:00:42  0:00:13  0:00:29 12.7M 38  247M   38 95.8M    0     0  6616k      0  0:00:38  0:00:14  0:00:24 14.3M 45  247M   45  113M    0     0  7308k      0  0:00:34  0:00:15  0:00:19 15.7M 52  247M   52  129M    0     0  7849k      0  0:00:32  0:00:16  0:00:16 16.6M 58  247M   58  143M    0     0  8236k      0  0:00:30  0:00:17  0:00:13 16.4M 63  247M   63  157M    0     0  8537k      0  0:00:29  0:00:18  0:00:11 15.1M 69  247M   69  171M    0     0  8837k      0  0:00:28  0:00:19  0:00:09 15.0M 75  247M   75  187M    0     0  9193k      0  0:00:27  0:00:20  0:00:07 14.9M 81  247M   81  202M    0     0  9446k      0  0:00:26  0:00:21  0:00:05 14.5M 87  247M   87  216M    0     0  9707k      0  0:00:26  0:00:22  0:00:04 14.6M 93  247M   93  231M    0     0  9953k      0  0:00:25  0:00:23  0:00:02 14.9M 99  247M   99  246M    0     0   9.9M      0  0:00:24  0:00:24 --:--:-- 15.1M100  247M  100  247M    0     0   9.9M      0  0:00:24  0:00:24 --:--:-- 15.0M
+converting soc-LiveJournal1
+input            : data/soc-LiveJournal1.txt.gz
+raw edges        : 68993773 (unparsable lines: 0)
+self loops       : 518382 removed
+duplicate edges  : 0 removed
+original max id  : 4847570
+vertices (n)     : 4847571
+edges (m)        : 68475391
+time             : read 9.05s, build 4.99s
+wrote            : data/soc-LiveJournal1.bin
+graph            : soc-LiveJournal1
+n, m             : 4847571, 68475391
+in-degree        : avg 14.13  max 13905  P50 4  P95 56  P99 143
+D_skew           : 35.75   (P99 / max(P50,1))
+zero in-degree   : 7.75%   dangling (out=0): 11.41%   max out-degree: 20292
+U_thread         : 0.2159   (warp size 32, original numbering)
+U_thread (sorted): 0.9957   (if vertices were renumbered by in-degree)
+U_warp           : 0.3864
+T=8    high(d>=T) : 36.33% of vertices, 89.36% of edges
+T=16   high(d>=T) : 22.18% of vertices, 78.40% of edges
+T=32   high(d>=T) : 10.99% of vertices, 60.87% of edges
+T=64   high(d>=T) : 4.18% of vertices, 39.69% of edges
+T=128  high(d>=T) : 1.24% of vertices, 21.75% of edges
+
+downloading web-Google
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 20.1M    0 49152    0     0  46174      0  0:07:38  0:00:01  0:07:37 46195  1 20.1M    1  368k    0     0   180k      0  0:01:54  0:00:02  0:01:52  180k  5 20.1M    5 1152k    0     0   390k      0  0:00:52  0:00:02  0:00:50  390k 13 20.1M   13 2832k    0     0   712k      0  0:00:29  0:00:03  0:00:26  712k 30 20.1M   30 6384k    0     0  1293k      0  0:00:15  0:00:04  0:00:11 1293k 70 20.1M   70 14.2M    0     0  2438k      0  0:00:08  0:00:05  0:00:03 2958k100 20.1M  100 20.1M    0     0  3187k      0  0:00:06  0:00:06 --:--:-- 4563k
+converting web-Google
+input            : data/web-Google.txt.gz
+raw edges        : 5105039 (unparsable lines: 0)
+self loops       : 0 removed
+duplicate edges  : 0 removed
+original max id  : 916427
+vertices (n)     : 875713
+edges (m)        : 5105039
+time             : read 0.71s, build 0.28s
+wrote            : data/web-Google.bin
+graph            : web-Google
+n, m             : 875713, 5105039
+in-degree        : avg 5.83  max 6326  P50 1  P95 20  P99 61
+D_skew           : 61.00   (P99 / max(P50,1))
+zero in-degree   : 18.40%   dangling (out=0): 15.56%   max out-degree: 456
+U_thread         : 0.0849   (warp size 32, original numbering)
+U_thread (sorted): 0.9762   (if vertices were renumbered by in-degree)
+U_warp           : 0.2072
+T=8    high(d>=T) : 16.76% of vertices, 75.40% of edges
+T=16   high(d>=T) : 7.51% of vertices, 58.32% of edges
+T=32   high(d>=T) : 2.69% of vertices, 41.00% of edges
+T=64   high(d>=T) : 0.94% of vertices, 27.98% of edges
+T=128  high(d>=T) : 0.29% of vertices, 18.30% of edges
+
+downloading com-Orkut
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  426M    0  112k    0     0  84816      0  1:27:53  0:00:01  1:27:52 84828  0  426M    0  528k    0     0   226k      0  0:32:09  0:00:02  0:32:07  226k  0  426M    0 1568k    0     0   473k      0  0:15:22  0:00:03  0:15:19  473k  0  426M    0 3760k    0     0   875k      0  0:08:18  0:00:04  0:08:14  875k  2  426M    2 8832k    0     0  1662k      0  0:04:22  0:00:05  0:04:17 1787k  3  426M    3 17.0M    0     0  2774k      0  0:02:37  0:00:06  0:02:31 3510k  7  426M    7 31.0M    0     0  4334k      0  0:01:40  0:00:07  0:01:33 6254k 11  426M   11 48.9M    0     0  6038k      0  0:01:12  0:00:08  0:01:04 9730k 15  426M   15 64.5M    0     0  7118k      0  0:01:01  0:00:09  0:00:52 12.1M 19  426M   19 82.5M    0     0  8221k      0  0:00:53  0:00:10  0:00:43 14.8M 23  426M   23  101M    0     0  9162k      0  0:00:47  0:00:11  0:00:36 16.8M 28  426M   28  120M    0     0   9.8M      0  0:00:43  0:00:12  0:00:31 18.0M 32  426M   32  138M    0     0  10.3M      0  0:00:41  0:00:13  0:00:28 17.6M 35  426M   35  152M    0     0  10.6M      0  0:00:40  0:00:14  0:00:26 17.4M 39  426M   39  167M    0     0  10.9M      0  0:00:38  0:00:15  0:00:23 17.0M 42  426M   42  182M    0     0  11.2M      0  0:00:38  0:00:16  0:00:22 16.3M 45  426M   45  194M    0     0  11.2M      0  0:00:37  0:00:17  0:00:20 14.8M 48  426M   48  207M    0     0  11.3M      0  0:00:37  0:00:18  0:00:19 13.9M 51  426M   51  220M    0     0  11.4M      0  0:00:37  0:00:19  0:00:18 13.6M 54  426M   54  233M    0     0  11.5M      0  0:00:37  0:00:20  0:00:17 13.1M 58  426M   58  247M    0     0  11.6M      0  0:00:36  0:00:21  0:00:15 12.8M 61  426M   61  260M    0     0  11.6M      0  0:00:36  0:00:22  0:00:14 13.2M 64  426M   64  274M    0     0  11.7M      0  0:00:36  0:00:23  0:00:13 13.4M 67  426M   67  288M    0     0  11.8M      0  0:00:35  0:00:24  0:00:11 13.6M 70  426M   70  302M    0     0  11.9M      0  0:00:35  0:00:25  0:00:10 13.6M 74  426M   74  315M    0     0  12.0M      0  0:00:35  0:00:26  0:00:09 13.7M 77  426M   77  329M    0     0  12.0M      0  0:00:35  0:00:27  0:00:08 13.8M 80  426M   80  344M    0     0  12.1M      0  0:00:35  0:00:28  0:00:07 13.8M 83  426M   83  357M    0     0  12.2M      0  0:00:34  0:00:29  0:00:05 13.9M 86  426M   86  370M    0     0  12.2M      0  0:00:34  0:00:30  0:00:04 13.7M 89  426M   89  381M    0     0  12.1M      0  0:00:34  0:00:31  0:00:03 13.1M 92  426M   92  393M    0     0  12.1M      0  0:00:35  0:00:32  0:00:03 12.5M 95  426M   95  405M    0     0  12.1M      0  0:00:35  0:00:33  0:00:02 12.3M 98  426M   98  418M    0     0  12.2M      0  0:00:34  0:00:34 --:--:-- 12.1M100  426M  100  426M    0     0  12.2M      0  0:00:34  0:00:34 --:--:-- 12.1M
+converting com-Orkut
+input            : data/com-Orkut.txt.gz (undirected -> 2 directed edges each)
+raw edges        : 117185083 (unparsable lines: 0)
+self loops       : 0 removed
+duplicate edges  : 0 removed
+original max id  : 3072626
+vertices (n)     : 3072441
+edges (m)        : 234370166
+time             : read 14.81s, build 13.28s
+wrote            : data/com-Orkut.bin
+graph            : com-Orkut
+n, m             : 3072441, 234370166
+in-degree        : avg 76.28  max 33313  P50 45  P95 234  P99 537
+D_skew           : 11.93   (P99 / max(P50,1))
+zero in-degree   : 0.00%   dangling (out=0): 0.00%   max out-degree: 33313
+U_thread         : 0.2358   (warp size 32, original numbering)
+U_thread (sorted): 0.9974   (if vertices were renumbered by in-degree)
+U_warp           : 0.8203
+T=8    high(d>=T) : 90.32% of vertices, 99.54% of edges
+T=16   high(d>=T) : 80.54% of vertices, 98.06% of edges
+T=32   high(d>=T) : 62.46% of vertices, 92.55% of edges
+T=64   high(d>=T) : 37.33% of vertices, 77.39% of edges
+T=128  high(d>=T) : 15.06% of vertices, 51.21% of edges
+
+statistics written to results/graph_stats.csv
+[data] finished in 149 s
+sentinel [end]: 0.523691 ms/iter (baseline set)
+################ run_server.sh finished 2026-11-26T21:31:51+08:00 ################
+results: results/  (laptop results kept in results_laptop/)
+################ run_server.sh started 2026-11-26T21:50:12+08:00 ################
+STEPS=serial verify omp gpu conv gap ncu  GRAPHS=roadNet-CA web-Google soc-LiveJournal1 com-Orkut cit-Patents wiki-Talk  ARCH=sm_75  NUMA_NODE=0
+WARNING: numactl not installed: pinning CPUs with taskset only (memory placement by first touch)
+CPU pin: taskset -c 0-9,20-29  (cpus 0-9,20-29, 10 physical cores)  THREADS=1,2,4,8,10
+
+======== [serial] 2026-11-26 21:50:12 ========
+graph roadNet-CA | fp32 | n=1965206 m=5533214 | 20 iterations x 5 repeats (median)
+whole iteration : 17.395 ms/iter  (total 347.89 ms)
+pull loop only  : 14.798 ms/iter
+TEPS            : 318.097 MTEPS (whole)  373.909 MTEPS (pull only)
+final L1 diff between last two iterates: 1.514e-03
+sum of ranks    : 1.000000120 (should be ~1)
+graph roadNet-CA | fp64 | n=1965206 m=5533214 | 20 iterations x 5 repeats (median)
+whole iteration : 18.278 ms/iter  (total 365.56 ms)
+pull loop only  : 15.302 ms/iter
+TEPS            : 302.724 MTEPS (whole)  361.593 MTEPS (pull only)
+final L1 diff between last two iterates: 1.514e-03
+sum of ranks    : 1.000000000 (should be ~1)
+graph web-Google | fp32 | n=875713 m=5105039 | 20 iterations x 5 repeats (median)
+whole iteration : 22.001 ms/iter  (total 440.02 ms)
+pull loop only  : 19.604 ms/iter
+TEPS            : 232.035 MTEPS (whole)  260.406 MTEPS (pull only)
+final L1 diff between last two iterates: 1.361e-03
+sum of ranks    : 1.000000040 (should be ~1)
+graph web-Google | fp64 | n=875713 m=5105039 | 20 iterations x 5 repeats (median)
+whole iteration : 24.010 ms/iter  (total 480.20 ms)
+pull loop only  : 22.045 ms/iter
+TEPS            : 212.623 MTEPS (whole)  231.573 MTEPS (pull only)
+final L1 diff between last two iterates: 1.361e-03
+sum of ranks    : 1.000000000 (should be ~1)
+graph soc-LiveJournal1 | fp32 | n=4847571 m=68475391 | 20 iterations x 5 repeats (median)
+whole iteration : 225.692 ms/iter  (total 4513.84 ms)
+pull loop only  : 214.319 ms/iter
+TEPS            : 303.402 MTEPS (whole)  319.503 MTEPS (pull only)
+final L1 diff between last two iterates: 2.375e-04
+sum of ranks    : 1.000000133 (should be ~1)
+graph soc-LiveJournal1 | fp64 | n=4847571 m=68475391 | 20 iterations x 5 repeats (median)
+whole iteration : 287.724 ms/iter  (total 5754.48 ms)
+pull loop only  : 277.561 ms/iter
+TEPS            : 237.990 MTEPS (whole)  246.704 MTEPS (pull only)
+final L1 diff between last two iterates: 2.375e-04
+sum of ranks    : 1.000000000 (should be ~1)
+graph com-Orkut | fp32 | n=3072441 m=234370166 | 20 iterations x 5 repeats (median)
+whole iteration : 669.878 ms/iter  (total 13397.56 ms)
+pull loop only  : 665.832 ms/iter
+TEPS            : 349.870 MTEPS (whole)  351.996 MTEPS (pull only)
+final L1 diff between last two iterates: 1.061e-04
+sum of ranks    : 1.000000116 (should be ~1)
+graph com-Orkut | fp64 | n=3072441 m=234370166 | 20 iterations x 5 repeats (median)
+whole iteration : 894.822 ms/iter  (total 17896.45 ms)
+pull loop only  : 890.152 ms/iter
+TEPS            : 261.918 MTEPS (whole)  263.292 MTEPS (pull only)
+final L1 diff between last two iterates: 1.061e-04
+sum of ranks    : 1.000000000 (should be ~1)
+graph cit-Patents | fp32 | n=3774768 m=16518947 | 20 iterations x 5 repeats (median)
+whole iteration : 77.702 ms/iter  (total 1554.04 ms)
+pull loop only  : 72.407 ms/iter
+TEPS            : 212.593 MTEPS (whole)  228.141 MTEPS (pull only)
+final L1 diff between last two iterates: 4.282e-09
+sum of ranks    : 1.000000063 (should be ~1)
+graph cit-Patents | fp64 | n=3774768 m=16518947 | 20 iterations x 5 repeats (median)
+whole iteration : 96.893 ms/iter  (total 1937.85 ms)
+pull loop only  : 90.909 ms/iter
+TEPS            : 170.487 MTEPS (whole)  181.708 MTEPS (pull only)
+final L1 diff between last two iterates: 5.812e-09
+sum of ranks    : 1.000000000 (should be ~1)
+graph wiki-Talk | fp32 | n=2394385 m=5021410 | 20 iterations x 5 repeats (median)
+whole iteration : 20.973 ms/iter  (total 419.47 ms)
+pull loop only  : 17.399 ms/iter
+TEPS            : 239.418 MTEPS (whole)  288.600 MTEPS (pull only)
+final L1 diff between last two iterates: 2.496e-05
+sum of ranks    : 0.999999933 (should be ~1)
+graph wiki-Talk | fp64 | n=2394385 m=5021410 | 20 iterations x 5 repeats (median)
+whole iteration : 19.692 ms/iter  (total 393.83 ms)
+pull loop only  : 15.829 ms/iter
+TEPS            : 255.001 MTEPS (whole)  317.237 MTEPS (pull only)
+final L1 diff between last two iterates: 2.497e-05
+sum of ranks    : 1.000000000 (should be ~1)
+[serial] finished in 289 s
+
+======== [verify] 2026-11-26 21:55:01 ========
+GPU 0: NVIDIA GeForce RTX 2080 Ti, 0, 1  (util %, MiB used)
+roadNet-CA         serial_fp32      l1=1.203611590919e-07 max_abs=3.959143121954e-13 top100_overlap=1.0000
+roadNet-CA         omp_static_8t    l1=1.203611590919e-07 max_abs=3.959143121954e-13 top100_overlap=1.0000
+roadNet-CA         omp_dynamic_8t   l1=1.203611590919e-07 max_abs=3.959143121954e-13 top100_overlap=1.0000
+roadNet-CA         gpu_thread       l1=1.922594802295e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+roadNet-CA         gpu_warp         l1=1.924231346802e-07 max_abs=3.962223033277e-13 top100_overlap=1.0000
+roadNet-CA         gpu_hybrid_T8    l1=1.922568370105e-07 max_abs=4.264341830108e-13 top100_overlap=1.0000
+roadNet-CA         gpu_hybrid_T32   l1=1.922594802295e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+roadNet-CA         gpu_hybrid_T64   l1=1.922594802295e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+roadNet-CA         gpu_hybrid_T128  l1=1.922594802295e-07 max_abs=4.518331003619e-13 top100_overlap=1.0000
+web-Google         serial_fp32      l1=3.519705313401e-07 max_abs=6.256515742552e-09 top100_overlap=1.0000
+web-Google         omp_static_8t    l1=3.519705313401e-07 max_abs=6.256515742552e-09 top100_overlap=1.0000
+web-Google         omp_dynamic_8t   l1=3.519705313401e-07 max_abs=6.256515742552e-09 top100_overlap=1.0000
+web-Google         gpu_thread       l1=3.511093003242e-07 max_abs=6.198308081639e-09 top100_overlap=1.0000
+web-Google         gpu_warp         l1=1.316803034641e-07 max_abs=3.434904303264e-10 top100_overlap=1.0000
+web-Google         gpu_hybrid_T8    l1=1.310626568524e-07 max_abs=3.434904303264e-10 top100_overlap=1.0000
+web-Google         gpu_hybrid_T32   l1=1.328906137074e-07 max_abs=3.434904303264e-10 top100_overlap=1.0000
+web-Google         gpu_hybrid_T64   l1=1.356998686017e-07 max_abs=3.434904303264e-10 top100_overlap=1.0000
+web-Google         gpu_hybrid_T128  l1=1.422348604805e-07 max_abs=3.434904303264e-10 top100_overlap=1.0000
+soc-LiveJournal1   serial_fp32      l1=1.548382286346e-07 max_abs=6.902807161860e-10 top100_overlap=1.0000
+soc-LiveJournal1   omp_static_8t    l1=1.548382286346e-07 max_abs=6.902807161860e-10 top100_overlap=1.0000
+soc-LiveJournal1   omp_dynamic_8t   l1=1.548382286346e-07 max_abs=6.902807161860e-10 top100_overlap=1.0000
+soc-LiveJournal1   gpu_thread       l1=1.588359520342e-07 max_abs=7.048326314144e-10 top100_overlap=1.0000
+soc-LiveJournal1   gpu_warp         l1=1.372996561670e-07 max_abs=4.057308017390e-11 top100_overlap=1.0000
+soc-LiveJournal1   gpu_hybrid_T8    l1=1.372763443343e-07 max_abs=3.272191054899e-11 top100_overlap=1.0000
+soc-LiveJournal1   gpu_hybrid_T32   l1=1.365154097427e-07 max_abs=3.272191054899e-11 top100_overlap=1.0000
+soc-LiveJournal1   gpu_hybrid_T64   l1=1.367817544509e-07 max_abs=3.272191054899e-11 top100_overlap=1.0000
+soc-LiveJournal1   gpu_hybrid_T128  l1=1.389611590793e-07 max_abs=3.272191054899e-11 top100_overlap=1.0000
+com-Orkut          serial_fp32      l1=1.688201195771e-07 max_abs=2.915328298729e-10 top100_overlap=1.0000
+com-Orkut          omp_static_8t    l1=1.688201195771e-07 max_abs=2.915328298729e-10 top100_overlap=1.0000
+com-Orkut          omp_dynamic_8t   l1=1.688201195771e-07 max_abs=2.915328298729e-10 top100_overlap=1.0000
+com-Orkut          gpu_thread       l1=2.095895603206e-07 max_abs=2.842568722587e-10 top100_overlap=1.0000
+com-Orkut          gpu_warp         l1=1.790474927572e-07 max_abs=2.513246781641e-11 top100_overlap=1.0000
+com-Orkut          gpu_hybrid_T8    l1=1.790533674555e-07 max_abs=2.513246781641e-11 top100_overlap=1.0000
+com-Orkut          gpu_hybrid_T32   l1=1.791376729332e-07 max_abs=2.513246781641e-11 top100_overlap=1.0000
+com-Orkut          gpu_hybrid_T64   l1=1.793234618682e-07 max_abs=2.513246781641e-11 top100_overlap=1.0000
+com-Orkut          gpu_hybrid_T128  l1=1.806911539973e-07 max_abs=2.805233629210e-11 top100_overlap=1.0000
+cit-Patents        serial_fp32      l1=7.074526526866e-08 max_abs=1.125163347367e-10 top100_overlap=1.0000
+cit-Patents        omp_static_8t    l1=7.074526526866e-08 max_abs=1.125163347367e-10 top100_overlap=1.0000
+cit-Patents        omp_dynamic_8t   l1=7.074526526866e-08 max_abs=1.125163347367e-10 top100_overlap=1.0000
+cit-Patents        gpu_thread       l1=7.110171096933e-08 max_abs=1.125163347367e-10 top100_overlap=1.0000
+cit-Patents        gpu_warp         l1=6.688965398548e-08 max_abs=1.129556838960e-11 top100_overlap=1.0000
+cit-Patents        gpu_hybrid_T8    l1=6.680406231275e-08 max_abs=1.129556838960e-11 top100_overlap=1.0000
+cit-Patents        gpu_hybrid_T32   l1=6.790117485927e-08 max_abs=7.550811670663e-12 top100_overlap=1.0000
+cit-Patents        gpu_hybrid_T64   l1=6.906296985544e-08 max_abs=1.129556838960e-11 top100_overlap=1.0000
+cit-Patents        gpu_hybrid_T128  l1=6.992052515379e-08 max_abs=1.538419242122e-11 top100_overlap=1.0000
+wiki-Talk          serial_fp32      l1=7.586336773701e-08 max_abs=5.475701167447e-10 top100_overlap=1.0000
+wiki-Talk          omp_static_8t    l1=7.586336773701e-08 max_abs=5.475701167447e-10 top100_overlap=1.0000
+wiki-Talk          omp_dynamic_8t   l1=7.586336773701e-08 max_abs=5.475701167447e-10 top100_overlap=1.0000
+wiki-Talk          gpu_thread       l1=7.575699642407e-08 max_abs=5.184662862879e-10 top100_overlap=1.0000
+wiki-Talk          gpu_warp         l1=6.343319320427e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+wiki-Talk          gpu_hybrid_T8    l1=6.341704798832e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+wiki-Talk          gpu_hybrid_T32   l1=6.344773959776e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+wiki-Talk          gpu_hybrid_T64   l1=6.359476711175e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+wiki-Talk          gpu_hybrid_T128  l1=6.379380625394e-08 max_abs=3.450649239001e-11 top100_overlap=1.0000
+written: results/correctness.csv
+[verify] finished in 133 s
+
+======== [omp] 2026-11-26 21:57:14 ========
+CPU(s):                                  40
+Model name:                              Intel(R) Xeon(R) Silver 4210 CPU @ 2.20GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               2
+== roadNet-CA  schedule=static chunk=0 ==
+graph roadNet-CA | fp32 | n=1965206 m=5533214 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 14.871 ms/iter whole, 12.827 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       16.345       13.178       0.91      0.97      0.91      1.000     338.5     
+2       8.682        6.996        1.71      1.83      0.86      1.002     637.3     
+4       4.450        3.579        3.34      3.58      0.84      1.012     1243.5    
+8       2.498        1.971        5.95      6.51      0.74      1.037     2215.0    
+10      2.396        1.852        6.21      6.93      0.62      1.060     2309.7    
+final L1 diff between last two iterates: 1.514e-03
+sum of ranks    : 1.000000120 (should be ~1)
+== roadNet-CA  schedule=dynamic chunk=256 ==
+graph roadNet-CA | fp32 | n=1965206 m=5533214 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 14.846 ms/iter whole, 12.818 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       16.597       13.403       0.89      0.96      0.89      1.000     333.4     
+2       9.655        8.029        1.54      1.60      0.77      1.000     573.1     
+4       5.138        4.266        2.89      3.00      0.72      1.000     1077.0    
+8       2.897        2.352        5.12      5.45      0.64      1.000     1909.9    
+10      2.634        2.110        5.64      6.08      0.56      1.000     2101.0    
+final L1 diff between last two iterates: 1.514e-03
+sum of ranks    : 1.000000120 (should be ~1)
+== web-Google  schedule=static chunk=0 ==
+graph web-Google | fp32 | n=875713 m=5105039 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 20.949 ms/iter whole, 18.767 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       21.452       18.906       0.98      0.99      0.98      1.000     238.0     
+2       10.750       9.463        1.95      1.98      0.97      1.021     474.9     
+4       5.848        5.152        3.58      3.64      0.90      1.075     872.9     
+8       3.261        2.890        6.42      6.49      0.80      1.148     1565.6    
+10      2.852        2.534        7.34      7.41      0.73      1.202     1789.8    
+final L1 diff between last two iterates: 1.361e-03
+sum of ranks    : 1.000000040 (should be ~1)
+== web-Google  schedule=dynamic chunk=256 ==
+graph web-Google | fp32 | n=875713 m=5105039 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 20.885 ms/iter whole, 18.711 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       21.640       19.101       0.97      0.98      0.97      1.000     235.9     
+2       10.794       9.503        1.93      1.97      0.97      1.000     473.0     
+4       5.640        4.941        3.70      3.79      0.93      1.001     905.2     
+8       2.982        2.611        7.00      7.17      0.88      1.002     1712.0    
+10      2.508        2.190        8.33      8.54      0.83      1.002     2035.4    
+final L1 diff between last two iterates: 1.361e-03
+sum of ranks    : 1.000000040 (should be ~1)
+== soc-LiveJournal1  schedule=static chunk=0 ==
+graph soc-LiveJournal1 | fp32 | n=4847571 m=68475391 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 220.092 ms/iter whole, 209.939 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       224.080      211.655      0.98      0.99      0.98      1.000     305.6     
+2       190.439      176.515      1.16      1.19      0.58      1.583     359.6     
+4       129.649      122.013      1.70      1.72      0.42      2.152     528.2     
+8       81.794       77.488       2.69      2.71      0.34      2.623     837.2     
+10      70.042       65.612       3.14      3.20      0.31      2.655     977.6     
+final L1 diff between last two iterates: 2.375e-04
+sum of ranks    : 1.000000133 (should be ~1)
+== soc-LiveJournal1  schedule=dynamic chunk=256 ==
+graph soc-LiveJournal1 | fp32 | n=4847571 m=68475391 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 219.878 ms/iter whole, 209.702 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       224.042      211.635      0.98      0.99      0.98      1.000     305.6     
+2       118.727      111.078      1.85      1.89      0.93      1.000     576.7     
+4       60.655       56.081       3.63      3.74      0.91      1.000     1128.9    
+8       31.950       29.316       6.88      7.15      0.86      1.000     2143.2    
+10      26.791       24.418       8.21      8.59      0.82      1.000     2555.9    
+final L1 diff between last two iterates: 2.375e-04
+sum of ranks    : 1.000000133 (should be ~1)
+== com-Orkut  schedule=static chunk=0 ==
+graph com-Orkut | fp32 | n=3072441 m=234370166 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 652.234 ms/iter whole, 649.030 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       664.495      659.439      0.98      0.98      0.98      1.000     352.7     
+2       444.838      439.082      1.47      1.48      0.73      1.256     526.9     
+4       245.218      242.845      2.66      2.67      0.66      1.319     955.8     
+8       135.701      134.464      4.81      4.83      0.60      1.418     1727.1    
+10      126.662      125.553      5.15      5.17      0.51      1.625     1850.4    
+final L1 diff between last two iterates: 1.061e-04
+sum of ranks    : 1.000000116 (should be ~1)
+== com-Orkut  schedule=dynamic chunk=256 ==
+graph com-Orkut | fp32 | n=3072441 m=234370166 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 668.848 ms/iter whole, 665.648 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       652.350      647.304      1.03      1.03      1.03      1.000     359.3     
+2       331.023      328.348      2.02      2.03      1.01      1.000     708.0     
+4       166.181      164.798      4.02      4.04      1.01      1.000     1410.3    
+8       87.472       86.644       7.65      7.68      0.96      1.000     2679.4    
+10      73.260       72.420       9.13      9.19      0.91      1.000     3199.1    
+final L1 diff between last two iterates: 1.061e-04
+sum of ranks    : 1.000000116 (should be ~1)
+== cit-Patents  schedule=static chunk=0 ==
+graph cit-Patents | fp32 | n=3774768 m=16518947 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 73.401 ms/iter whole, 68.729 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       75.089       69.234       0.98      0.99      0.98      1.000     220.0     
+2       38.430       35.127       1.91      1.96      0.96      1.002     429.8     
+4       26.772       24.795       2.74      2.77      0.69      1.353     617.0     
+8       14.917       13.619       4.92      5.05      0.62      1.478     1107.4    
+10      12.619       11.349       5.82      6.06      0.58      1.487     1309.1    
+final L1 diff between last two iterates: 4.282e-09
+sum of ranks    : 1.000000063 (should be ~1)
+== cit-Patents  schedule=dynamic chunk=256 ==
+graph cit-Patents | fp32 | n=3774768 m=16518947 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 73.359 ms/iter whole, 68.690 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       76.037       70.174       0.96      0.98      0.96      1.000     217.2     
+2       39.547       36.175       1.85      1.90      0.93      1.000     417.7     
+4       20.351       18.541       3.60      3.70      0.90      1.000     811.7     
+8       10.997       9.698        6.67      7.08      0.83      1.000     1502.2    
+10      9.446        8.151        7.77      8.43      0.78      1.000     1748.7    
+final L1 diff between last two iterates: 4.282e-09
+sum of ranks    : 1.000000063 (should be ~1)
+== wiki-Talk  schedule=static chunk=0 ==
+graph wiki-Talk | fp32 | n=2394385 m=5021410 | schedule=static chunk=0 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 17.932 ms/iter whole, 14.214 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       18.213       14.693       0.98      0.97      0.98      1.000     275.7     
+2       11.223       9.285        1.60      1.53      0.80      1.243     447.4     
+4       7.526        6.347        2.38      2.24      0.60      1.600     667.2     
+8       5.464        4.646        3.28      3.06      0.41      2.159     919.1     
+10      5.368        4.565        3.34      3.11      0.33      2.364     935.4     
+final L1 diff between last two iterates: 2.496e-05
+sum of ranks    : 0.999999933 (should be ~1)
+== wiki-Talk  schedule=dynamic chunk=256 ==
+graph wiki-Talk | fp32 | n=2394385 m=5021410 | schedule=dynamic chunk=256 | OMP_PROC_BIND=close | logical cpus=20
+serial baseline : 17.911 ms/iter whole, 14.190 ms/iter pull-only
+threads whole ms/it  pull ms/it   speedup   pull spd  effic.    imbalance MTEPS     
+1       18.431       14.929       0.97      0.95      0.97      1.000     272.4     
+2       11.004       8.978        1.63      1.58      0.81      1.000     456.3     
+4       5.915        4.702        3.03      3.02      0.76      1.000     849.0     
+8       3.466        2.550        5.17      5.56      0.65      1.000     1448.6    
+10      3.159        2.272        5.67      6.24      0.57      1.000     1589.3    
+final L1 diff between last two iterates: 2.496e-05
+sum of ranks    : 0.999999933 (should be ~1)
+written: results/omp_scalability.csv
+[omp] finished in 809 s
+
+======== [gpu] 2026-11-26 22:10:43 ========
+GPU 0: NVIDIA GeForce RTX 2080 Ti, 0, 1  (util %, MiB used)
+WARNING: load average is 2.99: someone else is using the CPUs
+sentinel [gpu_before]: 0.523646 ms/iter (baseline 0.523691) OK
+== roadNet-CA ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph roadNet-CA n=1965206 m=5533214 | version=thread block=256
+kernel (all iterations) : 7.600 ms  = 0.380 ms/iter  (pull only 0.316 ms/iter)
+TEPS                    : 14561.6 MTEPS (kernel)
+prep 0.000 | h2d 8.830 | d2h 1.743 ms | end-to-end: 18.173 ms with prep, 18.173 ms without
+final L1 diff between last two iterates: 1.514e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph roadNet-CA n=1965206 m=5533214 | version=warp block=256
+kernel (all iterations) : 195.681 ms  = 9.784 ms/iter  (pull only 9.721 ms/iter)
+TEPS                    : 565.5 MTEPS (kernel)
+prep 0.000 | h2d 8.826 | d2h 1.709 ms | end-to-end: 206.216 ms with prep, 206.216 ms without
+final L1 diff between last two iterates: 1.514e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph roadNet-CA n=1965206 m=5533214 | version=hybrid block=256
+hybrid T=8: low list 1965172 vertices, high list 34 vertices (0.0% of edges), grouping 7.451 ms
+kernel (all iterations) : 7.667 ms  = 0.383 ms/iter  (pull only 0.320 ms/iter)
+TEPS                    : 14433.8 MTEPS (kernel)
+prep 7.451 | h2d 10.984 | d2h 1.629 ms | end-to-end: 27.731 ms with prep, 20.280 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=16: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.457 ms
+kernel (all iterations) : 7.556 ms  = 0.378 ms/iter  (pull only 0.315 ms/iter)
+TEPS                    : 14646.3 MTEPS (kernel)
+prep 2.457 | h2d 11.197 | d2h 1.641 ms | end-to-end: 22.850 ms with prep, 20.394 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=32: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.472 ms
+kernel (all iterations) : 7.556 ms  = 0.378 ms/iter  (pull only 0.315 ms/iter)
+TEPS                    : 14645.7 MTEPS (kernel)
+prep 2.472 | h2d 11.179 | d2h 1.589 ms | end-to-end: 22.796 ms with prep, 20.323 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=64: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.447 ms
+kernel (all iterations) : 7.556 ms  = 0.378 ms/iter  (pull only 0.315 ms/iter)
+TEPS                    : 14645.7 MTEPS (kernel)
+prep 2.447 | h2d 11.179 | d2h 1.609 ms | end-to-end: 22.791 ms with prep, 20.344 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=128: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.465 ms
+kernel (all iterations) : 7.555 ms  = 0.378 ms/iter  (pull only 0.315 ms/iter)
+TEPS                    : 14647.3 MTEPS (kernel)
+prep 2.465 | h2d 11.174 | d2h 1.596 ms | end-to-end: 22.790 ms with prep, 20.325 ms without
+final L1 diff between last two iterates: 1.514e-03
+== web-Google ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph web-Google n=875713 m=5105039 | version=thread block=256
+kernel (all iterations) : 7.217 ms  = 0.361 ms/iter  (pull only 0.308 ms/iter)
+TEPS                    : 14146.7 MTEPS (kernel)
+prep 0.000 | h2d 6.563 | d2h 0.814 ms | end-to-end: 14.594 ms with prep, 14.594 ms without
+final L1 diff between last two iterates: 1.361e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph web-Google n=875713 m=5105039 | version=warp block=256
+kernel (all iterations) : 55.630 ms  = 2.781 ms/iter  (pull only 2.729 ms/iter)
+TEPS                    : 1835.4 MTEPS (kernel)
+prep 0.000 | h2d 6.514 | d2h 0.819 ms | end-to-end: 62.963 ms with prep, 62.963 ms without
+final L1 diff between last two iterates: 1.361e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph web-Google n=875713 m=5105039 | version=hybrid block=256
+hybrid T=8: low list 728977 vertices, high list 146736 vertices (75.4% of edges), grouping 4.046 ms
+kernel (all iterations) : 12.281 ms  = 0.614 ms/iter  (pull only 0.562 ms/iter)
+TEPS                    : 8313.9 MTEPS (kernel)
+prep 4.046 | h2d 7.674 | d2h 0.811 ms | end-to-end: 24.811 ms with prep, 20.766 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=16: low list 809944 vertices, high list 65769 vertices (58.3% of edges), grouping 2.933 ms
+kernel (all iterations) : 7.534 ms  = 0.377 ms/iter  (pull only 0.324 ms/iter)
+TEPS                    : 13552.1 MTEPS (kernel)
+prep 2.933 | h2d 7.859 | d2h 0.782 ms | end-to-end: 19.107 ms with prep, 16.175 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=32: low list 852129 vertices, high list 23584 vertices (41.0% of edges), grouping 1.219 ms
+kernel (all iterations) : 5.342 ms  = 0.267 ms/iter  (pull only 0.215 ms/iter)
+TEPS                    : 19111.9 MTEPS (kernel)
+prep 1.219 | h2d 7.824 | d2h 0.786 ms | end-to-end: 15.171 ms with prep, 13.952 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=64: low list 867493 vertices, high list 8220 vertices (28.0% of edges), grouping 1.153 ms
+kernel (all iterations) : 5.111 ms  = 0.256 ms/iter  (pull only 0.203 ms/iter)
+TEPS                    : 19975.3 MTEPS (kernel)
+prep 1.153 | h2d 7.799 | d2h 0.782 ms | end-to-end: 14.846 ms with prep, 13.692 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=128: low list 873210 vertices, high list 2503 vertices (18.3% of edges), grouping 1.153 ms
+kernel (all iterations) : 4.966 ms  = 0.248 ms/iter  (pull only 0.196 ms/iter)
+TEPS                    : 20559.9 MTEPS (kernel)
+prep 1.153 | h2d 24.167 | d2h 0.781 ms | end-to-end: 31.068 ms with prep, 29.914 ms without
+final L1 diff between last two iterates: 1.361e-03
+== soc-LiveJournal1 ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph soc-LiveJournal1 n=4847571 m=68475391 | version=thread block=256
+kernel (all iterations) : 107.125 ms  = 5.356 ms/iter  (pull only 5.133 ms/iter)
+TEPS                    : 12784.2 MTEPS (kernel)
+prep 0.000 | h2d 69.944 | d2h 4.237 ms | end-to-end: 181.306 ms with prep, 181.306 ms without
+final L1 diff between last two iterates: 2.375e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph soc-LiveJournal1 n=4847571 m=68475391 | version=warp block=256
+kernel (all iterations) : 309.501 ms  = 15.475 ms/iter  (pull only 15.252 ms/iter)
+TEPS                    : 4424.9 MTEPS (kernel)
+prep 0.000 | h2d 69.906 | d2h 4.251 ms | end-to-end: 383.658 ms with prep, 383.658 ms without
+final L1 diff between last two iterates: 2.375e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph soc-LiveJournal1 n=4847571 m=68475391 | version=hybrid block=256
+hybrid T=8: low list 3086532 vertices, high list 1761039 vertices (89.4% of edges), grouping 17.224 ms
+kernel (all iterations) : 134.820 ms  = 6.741 ms/iter  (pull only 6.517 ms/iter)
+TEPS                    : 10158.1 MTEPS (kernel)
+prep 17.224 | h2d 74.785 | d2h 4.192 ms | end-to-end: 231.020 ms with prep, 213.796 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=16: low list 3772396 vertices, high list 1075175 vertices (78.4% of edges), grouping 18.987 ms
+kernel (all iterations) : 107.603 ms  = 5.380 ms/iter  (pull only 5.156 ms/iter)
+TEPS                    : 12727.4 MTEPS (kernel)
+prep 18.987 | h2d 75.495 | d2h 4.569 ms | end-to-end: 206.654 ms with prep, 187.667 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=32: low list 4314912 vertices, high list 532659 vertices (60.9% of edges), grouping 9.999 ms
+kernel (all iterations) : 98.491 ms  = 4.925 ms/iter  (pull only 4.701 ms/iter)
+TEPS                    : 13905.0 MTEPS (kernel)
+prep 9.999 | h2d 75.575 | d2h 3.905 ms | end-to-end: 187.970 ms with prep, 177.971 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=64: low list 4645169 vertices, high list 202402 vertices (39.7% of edges), grouping 9.801 ms
+kernel (all iterations) : 100.050 ms  = 5.002 ms/iter  (pull only 4.778 ms/iter)
+TEPS                    : 13688.3 MTEPS (kernel)
+prep 9.801 | h2d 75.405 | d2h 3.908 ms | end-to-end: 189.163 ms with prep, 179.362 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=128: low list 4787328 vertices, high list 60243 vertices (21.7% of edges), grouping 8.232 ms
+kernel (all iterations) : 103.872 ms  = 5.194 ms/iter  (pull only 4.967 ms/iter)
+TEPS                    : 13184.6 MTEPS (kernel)
+prep 8.232 | h2d 74.844 | d2h 4.494 ms | end-to-end: 191.442 ms with prep, 183.210 ms without
+final L1 diff between last two iterates: 2.375e-04
+== com-Orkut ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph com-Orkut n=3072441 m=234370166 | version=thread block=256
+kernel (all iterations) : 457.573 ms  = 22.879 ms/iter  (pull only 22.782 ms/iter)
+TEPS                    : 10244.0 MTEPS (kernel)
+prep 0.000 | h2d 214.212 | d2h 2.700 ms | end-to-end: 674.485 ms with prep, 674.485 ms without
+final L1 diff between last two iterates: 1.061e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph com-Orkut n=3072441 m=234370166 | version=warp block=256
+kernel (all iterations) : 326.459 ms  = 16.323 ms/iter  (pull only 16.225 ms/iter)
+TEPS                    : 14358.3 MTEPS (kernel)
+prep 0.000 | h2d 214.128 | d2h 2.693 ms | end-to-end: 543.280 ms with prep, 543.280 ms without
+final L1 diff between last two iterates: 1.061e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph com-Orkut n=3072441 m=234370166 | version=hybrid block=256
+hybrid T=8: low list 297473 vertices, high list 2774968 vertices (99.5% of edges), grouping 11.502 ms
+kernel (all iterations) : 303.952 ms  = 15.198 ms/iter  (pull only 15.100 ms/iter)
+TEPS                    : 15421.5 MTEPS (kernel)
+prep 11.502 | h2d 217.291 | d2h 2.669 ms | end-to-end: 535.415 ms with prep, 523.913 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=16: low list 597859 vertices, high list 2474582 vertices (98.1% of edges), grouping 12.955 ms
+kernel (all iterations) : 288.070 ms  = 14.403 ms/iter  (pull only 14.306 ms/iter)
+TEPS                    : 16271.8 MTEPS (kernel)
+prep 12.955 | h2d 217.789 | d2h 2.530 ms | end-to-end: 521.344 ms with prep, 508.389 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=32: low list 1153300 vertices, high list 1919141 vertices (92.6% of edges), grouping 7.686 ms
+kernel (all iterations) : 275.632 ms  = 13.782 ms/iter  (pull only 13.684 ms/iter)
+TEPS                    : 17006.0 MTEPS (kernel)
+prep 7.686 | h2d 217.882 | d2h 2.525 ms | end-to-end: 503.725 ms with prep, 496.039 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=64: low list 1925347 vertices, high list 1147094 vertices (77.4% of edges), grouping 7.891 ms
+kernel (all iterations) : 299.359 ms  = 14.968 ms/iter  (pull only 14.870 ms/iter)
+TEPS                    : 15658.1 MTEPS (kernel)
+prep 7.891 | h2d 218.081 | d2h 2.512 ms | end-to-end: 527.843 ms with prep, 519.952 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=128: low list 2609874 vertices, high list 462567 vertices (51.2% of edges), grouping 7.239 ms
+kernel (all iterations) : 363.762 ms  = 18.188 ms/iter  (pull only 18.090 ms/iter)
+TEPS                    : 12885.9 MTEPS (kernel)
+prep 7.239 | h2d 217.910 | d2h 2.504 ms | end-to-end: 591.415 ms with prep, 584.176 ms without
+final L1 diff between last two iterates: 1.061e-04
+== cit-Patents ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph cit-Patents n=3774768 m=16518947 | version=thread block=256
+kernel (all iterations) : 26.035 ms  = 1.302 ms/iter  (pull only 1.129 ms/iter)
+TEPS                    : 12689.6 MTEPS (kernel)
+prep 0.000 | h2d 21.840 | d2h 3.298 ms | end-to-end: 51.174 ms with prep, 51.174 ms without
+final L1 diff between last two iterates: 4.334e-09
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph cit-Patents n=3774768 m=16518947 | version=warp block=256
+kernel (all iterations) : 247.690 ms  = 12.385 ms/iter  (pull only 12.212 ms/iter)
+TEPS                    : 1333.8 MTEPS (kernel)
+prep 0.000 | h2d 21.846 | d2h 3.301 ms | end-to-end: 272.838 ms with prep, 272.838 ms without
+final L1 diff between last two iterates: 4.079e-09
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph cit-Patents n=3774768 m=16518947 | version=hybrid block=256
+hybrid T=8: low list 3149992 vertices, high list 624776 vertices (56.4% of edges), grouping 14.839 ms
+kernel (all iterations) : 57.273 ms  = 2.864 ms/iter  (pull only 2.691 ms/iter)
+TEPS                    : 5768.5 MTEPS (kernel)
+prep 14.839 | h2d 25.886 | d2h 3.192 ms | end-to-end: 101.191 ms with prep, 86.352 ms without
+final L1 diff between last two iterates: 4.144e-09
+hybrid T=16: low list 3594275 vertices, high list 180493 vertices (28.1% of edges), grouping 12.019 ms
+kernel (all iterations) : 33.670 ms  = 1.683 ms/iter  (pull only 1.511 ms/iter)
+TEPS                    : 9812.3 MTEPS (kernel)
+prep 12.019 | h2d 26.338 | d2h 3.016 ms | end-to-end: 75.044 ms with prep, 63.025 ms without
+final L1 diff between last two iterates: 4.165e-09
+hybrid T=32: low list 3741337 vertices, high list 33431 vertices (9.6% of edges), grouping 4.902 ms
+kernel (all iterations) : 27.921 ms  = 1.396 ms/iter  (pull only 1.223 ms/iter)
+TEPS                    : 11832.8 MTEPS (kernel)
+prep 4.902 | h2d 25.933 | d2h 2.998 ms | end-to-end: 61.754 ms with prep, 56.852 ms without
+final L1 diff between last two iterates: 4.229e-09
+hybrid T=64: low list 3770573 vertices, high list 4195 vertices (2.3% of edges), grouping 4.876 ms
+kernel (all iterations) : 27.178 ms  = 1.359 ms/iter  (pull only 1.186 ms/iter)
+TEPS                    : 12156.2 MTEPS (kernel)
+prep 4.876 | h2d 25.836 | d2h 3.142 ms | end-to-end: 61.032 ms with prep, 56.156 ms without
+final L1 diff between last two iterates: 4.298e-09
+hybrid T=128: low list 3774352 vertices, high list 416 vertices (0.5% of edges), grouping 7.126 ms
+kernel (all iterations) : 27.033 ms  = 1.352 ms/iter  (pull only 1.179 ms/iter)
+TEPS                    : 12221.3 MTEPS (kernel)
+prep 7.126 | h2d 25.853 | d2h 2.993 ms | end-to-end: 63.005 ms with prep, 55.879 ms without
+final L1 diff between last two iterates: 4.292e-09
+== wiki-Talk ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph wiki-Talk n=2394385 m=5021410 | version=thread block=256
+kernel (all iterations) : 8.256 ms  = 0.413 ms/iter  (pull only 0.278 ms/iter)
+TEPS                    : 12164.7 MTEPS (kernel)
+prep 0.000 | h2d 9.182 | d2h 2.095 ms | end-to-end: 19.533 ms with prep, 19.533 ms without
+final L1 diff between last two iterates: 2.495e-05
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph wiki-Talk n=2394385 m=5021410 | version=warp block=256
+kernel (all iterations) : 157.708 ms  = 7.885 ms/iter  (pull only 7.751 ms/iter)
+TEPS                    : 636.8 MTEPS (kernel)
+prep 0.000 | h2d 9.228 | d2h 2.081 ms | end-to-end: 169.017 ms with prep, 169.017 ms without
+final L1 diff between last two iterates: 2.495e-05
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph wiki-Talk n=2394385 m=5021410 | version=hybrid block=256
+hybrid T=8: low list 2338709 vertices, high list 55676 vertices (35.4% of edges), grouping 8.826 ms
+kernel (all iterations) : 11.427 ms  = 0.571 ms/iter  (pull only 0.437 ms/iter)
+TEPS                    : 8788.4 MTEPS (kernel)
+prep 8.826 | h2d 11.783 | d2h 2.016 ms | end-to-end: 34.053 ms with prep, 25.227 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=16: low list 2368173 vertices, high list 26212 vertices (29.2% of edges), grouping 7.593 ms
+kernel (all iterations) : 9.651 ms  = 0.483 ms/iter  (pull only 0.348 ms/iter)
+TEPS                    : 10405.9 MTEPS (kernel)
+prep 7.593 | h2d 12.010 | d2h 2.152 ms | end-to-end: 31.407 ms with prep, 23.814 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=32: low list 2383637 vertices, high list 10748 vertices (22.5% of edges), grouping 3.023 ms
+kernel (all iterations) : 8.781 ms  = 0.439 ms/iter  (pull only 0.304 ms/iter)
+TEPS                    : 11437.4 MTEPS (kernel)
+prep 3.023 | h2d 11.985 | d2h 2.134 ms | end-to-end: 25.923 ms with prep, 22.899 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=64: low list 2389907 vertices, high list 4478 vertices (17.2% of edges), grouping 2.982 ms
+kernel (all iterations) : 8.550 ms  = 0.427 ms/iter  (pull only 0.293 ms/iter)
+TEPS                    : 11746.1 MTEPS (kernel)
+prep 2.982 | h2d 11.957 | d2h 1.900 ms | end-to-end: 25.389 ms with prep, 22.407 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=128: low list 2392307 vertices, high list 2078 vertices (13.0% of edges), grouping 2.997 ms
+kernel (all iterations) : 8.543 ms  = 0.427 ms/iter  (pull only 0.293 ms/iter)
+TEPS                    : 11755.6 MTEPS (kernel)
+prep 2.997 | h2d 11.949 | d2h 2.145 ms | end-to-end: 25.634 ms with prep, 22.637 ms without
+final L1 diff between last two iterates: 2.495e-05
+ERROR: sentinel [gpu_after] 0.390603 ms/iter vs baseline 0.523691: GPU state changed, rerun this step later
+################ run_server.sh started 2026-11-26T22:27:31+08:00 ################
+STEPS=gpu conv gap ncu  GRAPHS=roadNet-CA web-Google soc-LiveJournal1 com-Orkut cit-Patents wiki-Talk  ARCH=sm_75  NUMA_NODE=0
+WARNING: numactl not installed: pinning CPUs with taskset only (memory placement by first touch)
+CPU pin: taskset -c 0-9,20-29  (cpus 0-9,20-29, 10 physical cores)  THREADS=1,2,4,8,10
+
+======== [gpu] 2026-11-26 22:27:31 ========
+GPU 0: NVIDIA GeForce RTX 2080 Ti, 0, 1  (util %, MiB used)
+sentinel [gpu_before] clocks after the run (sm MHz, mem MHz, temp C, pstate): 1905,7000,37,P0
+sentinel [gpu_before]: 0.378005 ms/iter (baseline set)
+GPU warm-up: 100 runs before every measurement
+== roadNet-CA ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph roadNet-CA n=1965206 m=5533214 | version=thread block=256
+kernel (all iterations) : 7.560 ms  = 0.378 ms/iter  (pull only 0.315 ms/iter)
+TEPS                    : 14639.0 MTEPS (kernel)
+prep 0.000 | h2d 8.869 | d2h 1.720 ms | end-to-end: 18.149 ms with prep, 18.149 ms without
+final L1 diff between last two iterates: 1.514e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph roadNet-CA n=1965206 m=5533214 | version=warp block=256
+kernel (all iterations) : 196.621 ms  = 9.831 ms/iter  (pull only 9.768 ms/iter)
+TEPS                    : 562.8 MTEPS (kernel)
+prep 0.000 | h2d 8.921 | d2h 1.732 ms | end-to-end: 207.275 ms with prep, 207.275 ms without
+final L1 diff between last two iterates: 1.514e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph roadNet-CA n=1965206 m=5533214 | version=hybrid block=256
+hybrid T=8: low list 1965172 vertices, high list 34 vertices (0.0% of edges), grouping 7.330 ms
+kernel (all iterations) : 7.756 ms  = 0.388 ms/iter  (pull only 0.324 ms/iter)
+TEPS                    : 14268.7 MTEPS (kernel)
+prep 7.330 | h2d 10.930 | d2h 1.608 ms | end-to-end: 27.624 ms with prep, 20.294 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=16: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.455 ms
+kernel (all iterations) : 7.644 ms  = 0.382 ms/iter  (pull only 0.318 ms/iter)
+TEPS                    : 14477.3 MTEPS (kernel)
+prep 2.455 | h2d 11.159 | d2h 1.649 ms | end-to-end: 22.907 ms with prep, 20.452 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=32: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.486 ms
+kernel (all iterations) : 7.643 ms  = 0.382 ms/iter  (pull only 0.318 ms/iter)
+TEPS                    : 14479.8 MTEPS (kernel)
+prep 2.486 | h2d 11.154 | d2h 1.615 ms | end-to-end: 22.899 ms with prep, 20.412 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=64: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 3.634 ms
+kernel (all iterations) : 7.647 ms  = 0.382 ms/iter  (pull only 0.319 ms/iter)
+TEPS                    : 14471.2 MTEPS (kernel)
+prep 3.634 | h2d 11.220 | d2h 1.587 ms | end-to-end: 24.088 ms with prep, 20.454 ms without
+final L1 diff between last two iterates: 1.514e-03
+hybrid T=128: low list 1965206 vertices, high list 0 vertices (0.0% of edges), grouping 2.462 ms
+kernel (all iterations) : 7.647 ms  = 0.382 ms/iter  (pull only 0.319 ms/iter)
+TEPS                    : 14471.1 MTEPS (kernel)
+prep 2.462 | h2d 11.140 | d2h 1.581 ms | end-to-end: 22.831 ms with prep, 20.369 ms without
+final L1 diff between last two iterates: 1.514e-03
+== web-Google ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph web-Google n=875713 m=5105039 | version=thread block=256
+kernel (all iterations) : 7.275 ms  = 0.364 ms/iter  (pull only 0.311 ms/iter)
+TEPS                    : 14034.2 MTEPS (kernel)
+prep 0.000 | h2d 6.509 | d2h 0.816 ms | end-to-end: 14.600 ms with prep, 14.600 ms without
+final L1 diff between last two iterates: 1.361e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph web-Google n=875713 m=5105039 | version=warp block=256
+kernel (all iterations) : 56.410 ms  = 2.820 ms/iter  (pull only 2.768 ms/iter)
+TEPS                    : 1810.0 MTEPS (kernel)
+prep 0.000 | h2d 6.558 | d2h 0.826 ms | end-to-end: 63.794 ms with prep, 63.794 ms without
+final L1 diff between last two iterates: 1.361e-03
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph web-Google n=875713 m=5105039 | version=hybrid block=256
+hybrid T=8: low list 728977 vertices, high list 146736 vertices (75.4% of edges), grouping 4.015 ms
+kernel (all iterations) : 12.422 ms  = 0.621 ms/iter  (pull only 0.568 ms/iter)
+TEPS                    : 8219.3 MTEPS (kernel)
+prep 4.015 | h2d 7.691 | d2h 0.812 ms | end-to-end: 24.940 ms with prep, 20.925 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=16: low list 809944 vertices, high list 65769 vertices (58.3% of edges), grouping 2.927 ms
+kernel (all iterations) : 7.679 ms  = 0.384 ms/iter  (pull only 0.331 ms/iter)
+TEPS                    : 13296.3 MTEPS (kernel)
+prep 2.927 | h2d 7.891 | d2h 0.799 ms | end-to-end: 19.295 ms with prep, 16.369 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=32: low list 852129 vertices, high list 23584 vertices (41.0% of edges), grouping 1.786 ms
+kernel (all iterations) : 5.426 ms  = 0.271 ms/iter  (pull only 0.218 ms/iter)
+TEPS                    : 18817.5 MTEPS (kernel)
+prep 1.786 | h2d 7.939 | d2h 0.790 ms | end-to-end: 15.940 ms with prep, 14.155 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=64: low list 867493 vertices, high list 8220 vertices (28.0% of edges), grouping 1.179 ms
+kernel (all iterations) : 5.166 ms  = 0.258 ms/iter  (pull only 0.205 ms/iter)
+TEPS                    : 19765.4 MTEPS (kernel)
+prep 1.179 | h2d 7.854 | d2h 0.778 ms | end-to-end: 14.977 ms with prep, 13.797 ms without
+final L1 diff between last two iterates: 1.361e-03
+hybrid T=128: low list 873210 vertices, high list 2503 vertices (18.3% of edges), grouping 1.195 ms
+kernel (all iterations) : 5.010 ms  = 0.250 ms/iter  (pull only 0.197 ms/iter)
+TEPS                    : 20380.6 MTEPS (kernel)
+prep 1.195 | h2d 7.833 | d2h 0.791 ms | end-to-end: 14.829 ms with prep, 13.633 ms without
+final L1 diff between last two iterates: 1.361e-03
+== soc-LiveJournal1 ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph soc-LiveJournal1 n=4847571 m=68475391 | version=thread block=256
+kernel (all iterations) : 107.284 ms  = 5.364 ms/iter  (pull only 5.136 ms/iter)
+TEPS                    : 12765.3 MTEPS (kernel)
+prep 0.000 | h2d 70.258 | d2h 4.251 ms | end-to-end: 181.793 ms with prep, 181.793 ms without
+final L1 diff between last two iterates: 2.375e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph soc-LiveJournal1 n=4847571 m=68475391 | version=warp block=256
+kernel (all iterations) : 316.999 ms  = 15.850 ms/iter  (pull only 15.621 ms/iter)
+TEPS                    : 4320.2 MTEPS (kernel)
+prep 0.000 | h2d 69.839 | d2h 4.224 ms | end-to-end: 391.062 ms with prep, 391.062 ms without
+final L1 diff between last two iterates: 2.375e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph soc-LiveJournal1 n=4847571 m=68475391 | version=hybrid block=256
+hybrid T=8: low list 3086532 vertices, high list 1761039 vertices (89.4% of edges), grouping 17.305 ms
+kernel (all iterations) : 137.044 ms  = 6.852 ms/iter  (pull only 6.623 ms/iter)
+TEPS                    : 9993.2 MTEPS (kernel)
+prep 17.305 | h2d 74.840 | d2h 4.236 ms | end-to-end: 233.424 ms with prep, 216.119 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=16: low list 3772396 vertices, high list 1075175 vertices (78.4% of edges), grouping 18.943 ms
+kernel (all iterations) : 109.089 ms  = 5.454 ms/iter  (pull only 5.225 ms/iter)
+TEPS                    : 12554.1 MTEPS (kernel)
+prep 18.943 | h2d 75.549 | d2h 4.216 ms | end-to-end: 207.797 ms with prep, 188.854 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=32: low list 4314912 vertices, high list 532659 vertices (60.9% of edges), grouping 11.079 ms
+kernel (all iterations) : 99.016 ms  = 4.951 ms/iter  (pull only 4.721 ms/iter)
+TEPS                    : 13831.2 MTEPS (kernel)
+prep 11.079 | h2d 75.659 | d2h 4.548 ms | end-to-end: 190.301 ms with prep, 179.222 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=64: low list 4645169 vertices, high list 202402 vertices (39.7% of edges), grouping 9.924 ms
+kernel (all iterations) : 100.300 ms  = 5.015 ms/iter  (pull only 4.785 ms/iter)
+TEPS                    : 13654.1 MTEPS (kernel)
+prep 9.924 | h2d 75.377 | d2h 4.573 ms | end-to-end: 190.174 ms with prep, 180.250 ms without
+final L1 diff between last two iterates: 2.375e-04
+hybrid T=128: low list 4787328 vertices, high list 60243 vertices (21.7% of edges), grouping 6.541 ms
+kernel (all iterations) : 103.965 ms  = 5.198 ms/iter  (pull only 4.969 ms/iter)
+TEPS                    : 13172.7 MTEPS (kernel)
+prep 6.541 | h2d 74.845 | d2h 4.517 ms | end-to-end: 189.868 ms with prep, 183.327 ms without
+final L1 diff between last two iterates: 2.375e-04
+== com-Orkut ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph com-Orkut n=3072441 m=234370166 | version=thread block=256
+kernel (all iterations) : 457.045 ms  = 22.852 ms/iter  (pull only 22.753 ms/iter)
+TEPS                    : 10255.9 MTEPS (kernel)
+prep 0.000 | h2d 214.481 | d2h 2.647 ms | end-to-end: 674.174 ms with prep, 674.174 ms without
+final L1 diff between last two iterates: 1.061e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph com-Orkut n=3072441 m=234370166 | version=warp block=256
+kernel (all iterations) : 330.687 ms  = 16.534 ms/iter  (pull only 16.435 ms/iter)
+TEPS                    : 14174.8 MTEPS (kernel)
+prep 0.000 | h2d 215.913 | d2h 2.680 ms | end-to-end: 549.279 ms with prep, 549.279 ms without
+final L1 diff between last two iterates: 1.061e-04
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph com-Orkut n=3072441 m=234370166 | version=hybrid block=256
+hybrid T=8: low list 297473 vertices, high list 2774968 vertices (99.5% of edges), grouping 11.497 ms
+kernel (all iterations) : 307.583 ms  = 15.379 ms/iter  (pull only 15.280 ms/iter)
+TEPS                    : 15239.5 MTEPS (kernel)
+prep 11.497 | h2d 217.258 | d2h 2.738 ms | end-to-end: 539.076 ms with prep, 527.579 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=16: low list 597859 vertices, high list 2474582 vertices (98.1% of edges), grouping 12.962 ms
+kernel (all iterations) : 290.962 ms  = 14.548 ms/iter  (pull only 14.449 ms/iter)
+TEPS                    : 16110.0 MTEPS (kernel)
+prep 12.962 | h2d 217.780 | d2h 2.541 ms | end-to-end: 524.244 ms with prep, 511.283 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=32: low list 1153300 vertices, high list 1919141 vertices (92.6% of edges), grouping 7.583 ms
+kernel (all iterations) : 277.333 ms  = 13.867 ms/iter  (pull only 13.768 ms/iter)
+TEPS                    : 16901.7 MTEPS (kernel)
+prep 7.583 | h2d 217.896 | d2h 2.538 ms | end-to-end: 505.350 ms with prep, 497.767 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=64: low list 1925347 vertices, high list 1147094 vertices (77.4% of edges), grouping 7.753 ms
+kernel (all iterations) : 299.925 ms  = 14.996 ms/iter  (pull only 14.897 ms/iter)
+TEPS                    : 15628.6 MTEPS (kernel)
+prep 7.753 | h2d 217.865 | d2h 2.554 ms | end-to-end: 528.097 ms with prep, 520.344 ms without
+final L1 diff between last two iterates: 1.061e-04
+hybrid T=128: low list 2609874 vertices, high list 462567 vertices (51.2% of edges), grouping 5.414 ms
+kernel (all iterations) : 363.742 ms  = 18.187 ms/iter  (pull only 18.088 ms/iter)
+TEPS                    : 12886.6 MTEPS (kernel)
+prep 5.414 | h2d 217.840 | d2h 2.538 ms | end-to-end: 589.534 ms with prep, 584.120 ms without
+final L1 diff between last two iterates: 1.061e-04
+== cit-Patents ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph cit-Patents n=3774768 m=16518947 | version=thread block=256
+kernel (all iterations) : 26.094 ms  = 1.305 ms/iter  (pull only 1.131 ms/iter)
+TEPS                    : 12661.0 MTEPS (kernel)
+prep 0.000 | h2d 21.823 | d2h 3.268 ms | end-to-end: 51.185 ms with prep, 51.185 ms without
+final L1 diff between last two iterates: 4.334e-09
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph cit-Patents n=3774768 m=16518947 | version=warp block=256
+kernel (all iterations) : 247.693 ms  = 12.385 ms/iter  (pull only 12.212 ms/iter)
+TEPS                    : 1333.8 MTEPS (kernel)
+prep 0.000 | h2d 21.847 | d2h 3.291 ms | end-to-end: 272.831 ms with prep, 272.831 ms without
+final L1 diff between last two iterates: 4.079e-09
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph cit-Patents n=3774768 m=16518947 | version=hybrid block=256
+hybrid T=8: low list 3149992 vertices, high list 624776 vertices (56.4% of edges), grouping 13.664 ms
+kernel (all iterations) : 57.268 ms  = 2.863 ms/iter  (pull only 2.691 ms/iter)
+TEPS                    : 5769.0 MTEPS (kernel)
+prep 13.664 | h2d 25.812 | d2h 3.261 ms | end-to-end: 100.005 ms with prep, 86.341 ms without
+final L1 diff between last two iterates: 4.144e-09
+hybrid T=16: low list 3594275 vertices, high list 180493 vertices (28.1% of edges), grouping 14.450 ms
+kernel (all iterations) : 33.674 ms  = 1.684 ms/iter  (pull only 1.511 ms/iter)
+TEPS                    : 9811.2 MTEPS (kernel)
+prep 14.450 | h2d 26.326 | d2h 3.465 ms | end-to-end: 77.916 ms with prep, 63.465 ms without
+final L1 diff between last two iterates: 4.165e-09
+hybrid T=32: low list 3741337 vertices, high list 33431 vertices (9.6% of edges), grouping 6.802 ms
+kernel (all iterations) : 27.922 ms  = 1.396 ms/iter  (pull only 1.223 ms/iter)
+TEPS                    : 11832.0 MTEPS (kernel)
+prep 6.802 | h2d 25.883 | d2h 3.539 ms | end-to-end: 64.147 ms with prep, 57.344 ms without
+final L1 diff between last two iterates: 4.229e-09
+hybrid T=64: low list 3770573 vertices, high list 4195 vertices (2.3% of edges), grouping 6.035 ms
+kernel (all iterations) : 27.180 ms  = 1.359 ms/iter  (pull only 1.186 ms/iter)
+TEPS                    : 12155.0 MTEPS (kernel)
+prep 6.035 | h2d 25.893 | d2h 3.185 ms | end-to-end: 62.293 ms with prep, 56.258 ms without
+final L1 diff between last two iterates: 4.298e-09
+hybrid T=128: low list 3774352 vertices, high list 416 vertices (0.5% of edges), grouping 6.810 ms
+kernel (all iterations) : 27.034 ms  = 1.352 ms/iter  (pull only 1.179 ms/iter)
+TEPS                    : 12220.7 MTEPS (kernel)
+prep 6.810 | h2d 25.862 | d2h 3.476 ms | end-to-end: 63.183 ms with prep, 56.373 ms without
+final L1 diff between last two iterates: 4.292e-09
+== wiki-Talk ==
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph wiki-Talk n=2394385 m=5021410 | version=thread block=256
+kernel (all iterations) : 8.255 ms  = 0.413 ms/iter  (pull only 0.278 ms/iter)
+TEPS                    : 12165.9 MTEPS (kernel)
+prep 0.000 | h2d 9.210 | d2h 2.064 ms | end-to-end: 19.529 ms with prep, 19.529 ms without
+final L1 diff between last two iterates: 2.495e-05
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph wiki-Talk n=2394385 m=5021410 | version=warp block=256
+kernel (all iterations) : 157.705 ms  = 7.885 ms/iter  (pull only 7.750 ms/iter)
+TEPS                    : 636.8 MTEPS (kernel)
+prep 0.000 | h2d 9.228 | d2h 2.075 ms | end-to-end: 169.008 ms with prep, 169.008 ms without
+final L1 diff between last two iterates: 2.495e-05
+device 0: NVIDIA GeForce RTX 2080 Ti (sm_75, 68 SMs, 10.8 GB) | graph wiki-Talk n=2394385 m=5021410 | version=hybrid block=256
+hybrid T=8: low list 2338709 vertices, high list 55676 vertices (35.4% of edges), grouping 8.656 ms
+kernel (all iterations) : 11.337 ms  = 0.567 ms/iter  (pull only 0.433 ms/iter)
+TEPS                    : 8858.7 MTEPS (kernel)
+prep 8.656 | h2d 11.760 | d2h 2.030 ms | end-to-end: 33.782 ms with prep, 25.127 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=16: low list 2368173 vertices, high list 26212 vertices (29.2% of edges), grouping 7.642 ms
+kernel (all iterations) : 9.579 ms  = 0.479 ms/iter  (pull only 0.345 ms/iter)
+TEPS                    : 10483.7 MTEPS (kernel)
+prep 7.642 | h2d 12.018 | d2h 2.165 ms | end-to-end: 31.404 ms with prep, 23.762 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=32: low list 2383637 vertices, high list 10748 vertices (22.5% of edges), grouping 4.276 ms
+kernel (all iterations) : 8.717 ms  = 0.436 ms/iter  (pull only 0.302 ms/iter)
+TEPS                    : 11520.4 MTEPS (kernel)
+prep 4.276 | h2d 12.061 | d2h 2.163 ms | end-to-end: 27.218 ms with prep, 22.942 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=64: low list 2389907 vertices, high list 4478 vertices (17.2% of edges), grouping 2.968 ms
+kernel (all iterations) : 8.482 ms  = 0.424 ms/iter  (pull only 0.291 ms/iter)
+TEPS                    : 11839.5 MTEPS (kernel)
+prep 2.968 | h2d 11.956 | d2h 1.920 ms | end-to-end: 25.327 ms with prep, 22.358 ms without
+final L1 diff between last two iterates: 2.495e-05
+hybrid T=128: low list 2392307 vertices, high list 2078 vertices (13.0% of edges), grouping 3.011 ms
+kernel (all iterations) : 8.482 ms  = 0.424 ms/iter  (pull only 0.291 ms/iter)
+TEPS                    : 11839.9 MTEPS (kernel)
+prep 3.011 | h2d 11.971 | d2h 2.225 ms | end-to-end: 25.689 ms with prep, 22.679 ms without
+final L1 diff between last two iterates: 2.495e-05
+sentinel [gpu_after] clocks after the run (sm MHz, mem MHz, temp C, pstate): 1845,7000,63,P0
+sentinel [gpu_after]: 0.387194 ms/iter (baseline 0.378005) OK
+[gpu] finished in 490 s
+
+======== [conv] 2026-11-26 22:35:41 ========
+GPU 0: NVIDIA GeForce RTX 2080 Ti, 85, 1  (util %, MiB used)
+ERROR: GPU 0 is busy (util 85%, 1 MiB). Pick another GPU_ID or set FORCE=1
+################ run_server.sh started 2026-11-26T22:37:26+08:00 ################
+STEPS=conv gap ncu  GRAPHS=roadNet-CA web-Google soc-LiveJournal1 com-Orkut cit-Patents wiki-Talk  ARCH=sm_75  NUMA_NODE=0
+WARNING: numactl not installed: pinning CPUs with taskset only (memory placement by first touch)
+CPU pin: taskset -c 0-9,20-29  (cpus 0-9,20-29, 10 physical cores)  THREADS=1,2,4,8,10
+
+======== [conv] 2026-11-26 22:37:26 ========
+GPU 0: NVIDIA GeForce RTX 2080 Ti, 0, 1  (util %, MiB used)
+roadNet-CA: FP64 fixed point after 134 iterations (L1 diff 9.271e-13)
+roadNet-CA         serial_fp64      iters=34   converged=yes l1=4.318206425853e-05 max_abs=2.793854641445e-09 top100_overlap=1.0000
+roadNet-CA         serial_fp32      iters=34   converged=yes l1=4.315961710619e-05 max_abs=2.793518362184e-09 top100_overlap=1.0000
+roadNet-CA         omp_dynamic_8t   iters=34   converged=yes l1=4.315961710619e-05 max_abs=2.793518362184e-09 top100_overlap=1.0000
+roadNet-CA         gpu_thread       iters=34   converged=yes l1=4.314834035042e-05 max_abs=2.793518362184e-09 top100_overlap=1.0000
+roadNet-CA         gpu_warp         iters=34   converged=yes l1=4.314835477412e-05 max_abs=2.793518362184e-09 top100_overlap=1.0000
+roadNet-CA         gpu_hybrid_T64   iters=34   converged=yes l1=4.314834035042e-05 max_abs=2.793518362184e-09 top100_overlap=1.0000
+web-Google: FP64 fixed point after 146 iterations (L1 diff 8.885e-13)
+web-Google         serial_fp64      iters=35   converged=yes l1=1.879334110495e-04 max_abs=6.248184035078e-07 top100_overlap=1.0000
+web-Google         serial_fp32      iters=35   converged=yes l1=1.880815704842e-04 max_abs=6.246167138196e-07 top100_overlap=1.0000
+web-Google         omp_dynamic_8t   iters=35   converged=yes l1=1.880815704842e-04 max_abs=6.246167138196e-07 top100_overlap=1.0000
+web-Google         gpu_thread       iters=35   converged=yes l1=1.880791259234e-04 max_abs=6.246167138196e-07 top100_overlap=1.0000
+web-Google         gpu_warp         iters=35   converged=yes l1=1.880306738360e-04 max_abs=6.247331291415e-07 top100_overlap=1.0000
+web-Google         gpu_hybrid_T64   iters=35   converged=yes l1=1.880296901222e-04 max_abs=6.247331291415e-07 top100_overlap=1.0000
+soc-LiveJournal1: FP64 fixed point after 131 iterations (L1 diff 9.736e-13)
+soc-LiveJournal1   serial_fp64      iters=24   converged=yes l1=3.183998975628e-04 max_abs=4.707983738403e-07 top100_overlap=1.0000
+soc-LiveJournal1   serial_fp32      iters=24   converged=yes l1=3.184458121765e-04 max_abs=4.708069246478e-07 top100_overlap=1.0000
+soc-LiveJournal1   omp_dynamic_8t   iters=24   converged=yes l1=3.184458121765e-04 max_abs=4.708069246478e-07 top100_overlap=1.0000
+soc-LiveJournal1   gpu_thread       iters=24   converged=yes l1=3.184478453510e-04 max_abs=4.708069246478e-07 top100_overlap=1.0000
+soc-LiveJournal1   gpu_warp         iters=24   converged=yes l1=3.184487849343e-04 max_abs=4.707960107114e-07 top100_overlap=1.0000
+soc-LiveJournal1   gpu_hybrid_T64   iters=24   converged=yes l1=3.184480919924e-04 max_abs=4.707941917219e-07 top100_overlap=1.0000
+com-Orkut: FP64 fixed point after 126 iterations (L1 diff 9.379e-13)
+com-Orkut          serial_fp64      iters=21   converged=yes l1=3.212389493612e-04 max_abs=1.508219199935e-07 top100_overlap=1.0000
+com-Orkut          serial_fp32      iters=21   converged=yes l1=3.212599671189e-04 max_abs=1.508407178501e-07 top100_overlap=1.0000
+com-Orkut          omp_dynamic_8t   iters=21   converged=yes l1=3.212599671189e-04 max_abs=1.508407178501e-07 top100_overlap=1.0000
+com-Orkut          gpu_thread       iters=21   converged=yes l1=3.212790022590e-04 max_abs=1.508407178501e-07 top100_overlap=1.0000
+com-Orkut          gpu_warp         iters=21   converged=yes l1=3.212815192611e-04 max_abs=1.508261659349e-07 top100_overlap=1.0000
+com-Orkut          gpu_hybrid_T64   iters=21   converged=yes l1=3.212815711428e-04 max_abs=1.508261659349e-07 top100_overlap=1.0000
+cit-Patents: FP64 fixed point after 30 iterations (L1 diff 4.128e-13)
+cit-Patents        serial_fp64      iters=10   converged=yes l1=3.652117406596e-05 max_abs=3.440334367607e-08 top100_overlap=1.0000
+cit-Patents        serial_fp32      iters=10   converged=yes l1=3.653006864083e-05 max_abs=3.440556278090e-08 top100_overlap=1.0000
+cit-Patents        omp_dynamic_8t   iters=10   converged=yes l1=3.653006864083e-05 max_abs=3.440556278090e-08 top100_overlap=1.0000
+cit-Patents        gpu_thread       iters=10   converged=yes l1=3.653060707963e-05 max_abs=3.440920075970e-08 top100_overlap=1.0000
+cit-Patents        gpu_warp         iters=10   converged=yes l1=3.652962644143e-05 max_abs=3.439464884447e-08 top100_overlap=1.0000
+cit-Patents        gpu_hybrid_T64   iters=10   converged=yes l1=3.653039363890e-05 max_abs=3.440920075970e-08 top100_overlap=1.0000
+wiki-Talk: FP64 fixed point after 125 iterations (L1 diff 9.565e-13)
+wiki-Talk          serial_fp64      iters=13   converged=yes l1=4.452659134006e-04 max_abs=1.628599894260e-06 top100_overlap=1.0000
+wiki-Talk          serial_fp32      iters=13   converged=yes l1=4.452053631774e-04 max_abs=1.628597213968e-06 top100_overlap=1.0000
+wiki-Talk          omp_dynamic_8t   iters=13   converged=yes l1=4.452053631774e-04 max_abs=1.628597213968e-06 top100_overlap=1.0000
+wiki-Talk          gpu_thread       iters=13   converged=yes l1=4.452054737947e-04 max_abs=1.628597213968e-06 top100_overlap=1.0000
+wiki-Talk          gpu_warp         iters=13   converged=yes l1=4.452034742990e-04 max_abs=1.628600851947e-06 top100_overlap=1.0000
+wiki-Talk          gpu_hybrid_T64   iters=13   converged=yes l1=4.452035307445e-04 max_abs=1.628597213968e-06 top100_overlap=1.0000
+written: results/convergence.csv
+[conv] finished in 250 s
+
+======== [gap] 2026-11-26 22:41:36 ========
+Cloning into 'third_party/gapbs'...
+wrote 1965206 vertices, 5533214 edges to results/gap/roadNet-CA.el
+scores at convergence (ours: fp64, dangling ignored; GAP: fp32, tol=1e-6):
+l1=2.005876918327e-06 max_abs=1.327735219756e-11 top100_overlap=1.0000
+time per iteration at 8 threads (ms): GAP=2.758  ours-static=2.491  ours-dynamic=2.880
+wrote 875713 vertices, 5105039 edges to results/gap/web-Google.el
+scores at convergence (ours: fp64, dangling ignored; GAP: fp32, tol=1e-6):
+l1=2.401785358849e-06 max_abs=1.291018400233e-08 top100_overlap=1.0000
+time per iteration at 8 threads (ms): GAP=2.909  ours-static=3.348  ours-dynamic=2.990
+wrote 4847571 vertices, 68475391 edges to results/gap/soc-LiveJournal1.el
+scores at convergence (ours: fp64, dangling ignored; GAP: fp32, tol=1e-6):
+l1=2.018805293391e-06 max_abs=9.515484327844e-10 top100_overlap=1.0000
+time per iteration at 8 threads (ms): GAP=32.080  ours-static=82.995  ours-dynamic=32.214
+wrote 3072441 vertices, 234370166 edges to results/gap/com-Orkut.el
+scores at convergence (ours: fp64, dangling ignored; GAP: fp32, tol=1e-6):
+l1=2.558457195079e-06 max_abs=5.851952687214e-10 top100_overlap=1.0000
+time per iteration at 8 threads (ms): GAP=89.994  ours-static=140.678  ours-dynamic=90.627
+wrote 3774768 vertices, 16518947 edges to results/gap/cit-Patents.el
+scores at convergence (ours: fp64, dangling ignored; GAP: fp32, tol=1e-6):
+l1=9.520696043333e-08 max_abs=6.435951344801e-10 top100_overlap=1.0000
+time per iteration at 8 threads (ms): GAP=10.558  ours-static=14.808  ours-dynamic=10.995
+wrote 2394385 vertices, 5021410 edges to results/gap/wiki-Talk.el
+scores at convergence (ours: fp64, dangling ignored; GAP: fp32, tol=1e-6):
+l1=9.246361574954e-07 max_abs=3.921272746892e-08 top100_overlap=1.0000
+time per iteration at 8 threads (ms): GAP=3.044  ours-static=5.445  ours-dynamic=3.553
+[gap] finished in 741 s
+
+======== [ncu] 2026-11-26 22:53:57 ========
+GPU 0: NVIDIA GeForce RTX 2080 Ti, 0, 1  (util %, MiB used)
+WARNING: load average is 2.58: someone else is using the CPUs
+WARNING: no permission for GPU performance counters (ERR_NVGPUCTRPERM).
+WARNING: ask the admin to set NVreg_RestrictProfilingToAdminUsers=0, or keep the laptop Nsight data. Skipping.
+[ncu] finished in 1 s
+sentinel [end] clocks after the run (sm MHz, mem MHz, temp C, pstate): 1890,7000,37,P0
+sentinel [end]: 0.379149 ms/iter (baseline 0.378005) OK
+################ run_server.sh finished 2026-11-26T22:54:02+08:00 ################
+results: results/  (laptop results kept in results_laptop/)
