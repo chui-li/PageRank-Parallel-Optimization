@@ -131,7 +131,7 @@ python3 bench/collect.py && python3 bench/plot.py    # 彙整與繪圖
 
 - [RTX 4090](results/rtx4090/README.md) 收錄六張圖的計時比較表、完整門檻掃描、正確性驗證、入度統計與暖機預試。想核對上方的加速比，可以從這份表開始。
 - [RTX 3060 Laptop](results/rtx3060_laptop/) 收錄筆電平台的 OpenMP 排程、GPU 計時、正確性驗證、頂點重排實驗與 Nsight Compute 資料。
-- [RTX 2080 Ti](results/rtx2080ti/README.md) 收錄實驗室伺服器（Xeon Silver 4210，1–10 核心）的 OpenMP 排程與擴展性、GPU 三種映射與門檻掃描、分段成本、正確性、收斂研究、與 GAP 的對照、sentinel 紀錄，以及報告 Figure 1、3 使用的圖抽樣資料。
+- [RTX 2080 Ti](results/rtx2080_ti/README.md) 收錄實驗室伺服器（Xeon Silver 4210，1–10 核心）的 OpenMP 排程與擴展性、GPU 三種映射與門檻掃描、分段成本、正確性、收斂研究、與 GAP 的對照、sentinel 紀錄，以及報告 Figure 1、3 使用的圖抽樣資料。
 
 ## 已知限制
 
